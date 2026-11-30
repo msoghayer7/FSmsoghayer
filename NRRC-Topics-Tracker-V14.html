@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>متابعة المواضيع</title>
+<title>متابعة المواضيع والمهام</title>
 <script>
 /* Embedded fonts so the app and reports work offline (SIL Open Font License 1.1):
    IBM Plex Sans Arabic, Noto Naskh Arabic, Tajawal. */
@@ -376,6 +376,37 @@ window.BRAND = {
 .t-modern .card.ok { border-top: 3px solid #1baf7a; }
 .t-modern .card.dark { background: var(--dk); color: #fff; }
 
+/* ---------- tasks: progress bars, sub-steps and a topic's tasks (all templates) ---------- */
+.x-pb { display: inline-block; vertical-align: middle; width: 64px; height: 6px; background: #e8ebef; border-radius: 3px; overflow: hidden; margin-inline-end: 6px; }
+.x-pb i { display: block; height: 100%; background: var(--g, var(--navy, var(--lp, #066d39))); }
+.x-pv { font-weight: 700; font-variant-numeric: tabular-nums; font-size: 10px; }
+.x-tbl td.x-done { color: #0e7a43; font-weight: 600; }
+.x-tbl td.x-left { color: #8a8f98; }
+.x-tbl .pcell { white-space: nowrap; }
+.t-formal .x-pb i { background: var(--g); }
+/* consult */
+.c-sec { margin-top: 12px; }
+.c-tbl { width: 100%; border-collapse: collapse; margin-bottom: 6px; }
+.c-tbl th { text-align: right; font-weight: 600; font-size: 10px; color: var(--mut); border-bottom: 1px solid var(--navy); padding: 4px 6px; }
+.c-tbl td { font-size: 10.5px; padding: 5px 6px; border-bottom: 1px solid var(--hair); vertical-align: middle; }
+.c-tbl .num { font-variant-numeric: tabular-nums; text-align: center; white-space: nowrap; }
+.t-consult .x-pb i { background: var(--navy); }
+/* modern */
+.t-modern .m-tk { margin-top: 12px; }
+.m-tbl { width: 100%; border-collapse: collapse; }
+.m-tbl th { text-align: right; font-weight: 600; font-size: 10px; color: var(--ink2); background: var(--bg); padding: 5px 8px; }
+.m-tbl th:first-child { border-radius: 0 8px 8px 0; } .m-tbl th:last-child { border-radius: 8px 0 0 8px; }
+.m-tbl td { font-size: 10.5px; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.m-tbl .num { font-variant-numeric: tabular-nums; text-align: center; white-space: nowrap; }
+.t-modern .x-pb { border-radius: 99px; } .t-modern .x-pb i { background: #1baf7a; border-radius: 99px; }
+.t-modern ul.m-steps { list-style: none; }
+.t-modern ul.m-steps li { font-size: 10.5px; padding: 3px 0; padding-inline-start: 18px; position: relative; }
+.t-modern ul.m-steps li::before { content: ""; position: absolute; right: 0; top: 6px; width: 10px; height: 10px; border-radius: 3px; border: 1.5px solid var(--mut); background: #fff; }
+.t-modern ul.m-steps li.done { color: var(--ink2); }
+.t-modern ul.m-steps li.done::before { background: #1baf7a; border-color: #1baf7a; }
+.t-modern ul.m-steps li.more { color: var(--mut); }
+.t-modern ul.m-steps li.more::before { display: none; }
+
 /* ---------- printing the preview pages (vector PDF) ---------- */
 @page { size: A4 landscape; margin: 0; }
 @media print {
@@ -531,6 +562,34 @@ window.BRAND = {
   .hj { display: block; font-size: .8em; color: var(--muted); font-weight: 400; line-height: 1.3; }
   .hj-hint { color: var(--muted); font-size: 12px; min-height: 16px; }
   .who { font-size: 12px; color: #8a94a6; margin-top: 2px; }
+  .tabs { display: flex; gap: 6px; margin-top: 16px; border-bottom: 2px solid var(--line); }
+  .tabs button { border: 0; background: none; font: inherit; font-size: 15px; font-weight: 600; color: var(--muted); padding: 8px 16px; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; }
+  .tabs button.on { color: var(--brand); border-bottom-color: var(--brand); }
+  .tabs b { background: #eef2f6; color: var(--ink); border-radius: 999px; padding: 0 8px; font-size: 12px; margin-inline-start: 4px; }
+  .pbar { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+  .pbar .tr { flex: 1; height: 8px; background: #eef2f6; border-radius: 999px; overflow: hidden; max-width: 260px; }
+  .pbar .tr i { display: block; height: 100%; background: var(--brand); border-radius: 999px; }
+  .pbar b { color: var(--ink); min-width: 34px; }
+  .topic .pbar { margin-top: 6px; }
+  .link-topic { color: var(--brand); cursor: pointer; text-decoration: underline; }
+  .chk-list { list-style: none; margin: 0 0 10px; padding: 0; }
+  .chk-list li { display: flex; gap: 8px; align-items: flex-start; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .chk-list li input { margin-top: 4px; width: 17px; height: 17px; accent-color: var(--brand); flex: none; }
+  .chk-list li span { flex: 1; white-space: pre-wrap; }
+  .chk-list li.done span { color: var(--muted); text-decoration: line-through; }
+  .chk-list li button { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 14px; }
+  .chk-add { display: flex; gap: 8px; }
+  .chk-add input { flex: 1; border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font: inherit; }
+  .manual-prog { display: flex; gap: 10px; align-items: center; margin-top: 8px; font-size: 13px; }
+  .manual-prog input { flex: 1; max-width: 300px; accent-color: var(--brand); }
+  .task-rows { display: grid; gap: 8px; }
+  .task-row { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+  .task-row:hover { border-color: var(--brand); }
+  .task-row .ref { font-family: Consolas, monospace; color: var(--muted); font-size: 12px; }
+  .task-row .m { font-size: 12px; color: var(--muted); }
+  .task-row .pbar .tr { width: 90px; }
+  .panel-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .panel-head h3 { margin: 0; flex: 1; }
   .audit { margin-top: 16px; }
   .audit summary { cursor: pointer; font-weight: 700; font-size: 15px; }
   .audit ol { list-style: none; margin: 12px 0 0; padding: 0; max-height: 420px; overflow: auto; }
@@ -597,7 +656,7 @@ window.BRAND = {
 
 <header class="top">
   <div class="wrap">
-    <div class="brandline"><img id="hdrLogo" class="hidden" alt=""><div><h1>نظام متابعة المواضيع <span class="ver" id="appVer">V13</span></h1><span id="hdrOrg"></span> <button type="button" class="sync-pill local" id="syncPill">💻 على هذا الجهاز فقط</button></div></div>
+    <div class="brandline"><img id="hdrLogo" class="hidden" alt=""><div><h1>نظام متابعة المواضيع والمهام <span class="ver" id="appVer">V14</span></h1><span id="hdrOrg"></span> <button type="button" class="sync-pill local" id="syncPill">💻 على هذا الجهاز فقط</button></div></div>
     <div class="toolbar">
       <button class="btn primary" style="background:#fff;color:var(--brand)" id="btnNew">＋ موضوع جديد</button>
       <button class="btn ghost" id="btnExcel">⬇ تصدير Excel</button>
@@ -615,6 +674,10 @@ window.BRAND = {
   <!-- list view -->
   <section id="viewList">
     <div class="backup-due hidden" id="backupDue"><span id="backupDueText"></span><button class="btn" id="btnBackupNow">💾 نسخة احتياطية الآن</button></div>
+    <div class="tabs" id="tabs">
+      <button type="button" data-tab="topics">📁 المواضيع <b id="tabNTopics"></b></button>
+      <button type="button" data-tab="tasks">✅ المهام <b id="tabNTasks"></b></button>
+    </div>
     <div class="stats" id="stats"></div>
     <div class="filters">
       <input type="search" id="fSearch" placeholder="بحث في العنوان أو الوصف أو الأحداث…">
@@ -628,6 +691,11 @@ window.BRAND = {
         <option value="overdue">متأخر عن الاستحقاق</option>
       </select>
       <select id="fCategory"><option value="">كل التصنيفات</option></select>
+      <select id="fLink" class="hidden">
+        <option value="">المرتبطة والمستقلة</option>
+        <option value="linked">مرتبطة بموضوع</option>
+        <option value="free">مهام مستقلة</option>
+      </select>
       <select id="fSort">
         <option value="last">الأحدث تحديثاً</option>
         <option value="open">تاريخ الفتح</option>
@@ -643,9 +711,10 @@ window.BRAND = {
   <section id="viewDetail" class="hidden">
     <button class="btn" id="btnBack" style="margin-top:16px">→ رجوع للقائمة</button>
     <div class="detail-head" id="detailHead"></div>
+    <div class="panel hidden" id="chkPanel" style="margin-top:16px"></div>
     <div class="grid2">
       <div class="panel">
-        <h3>المخطط الزمني للموضوع</h3>
+        <h3 id="timelineTitle">المخطط الزمني للموضوع</h3>
         <div class="timeline" id="detailTimeline"></div>
       </div>
       <div class="panel" id="eventPanel">
@@ -669,6 +738,7 @@ window.BRAND = {
         </form>
       </div>
     </div>
+    <div class="panel hidden" id="topicTasks" style="margin-top:16px"></div>
     <details class="panel audit" id="detailAudit"></details>
   </section>
 </main>
@@ -676,8 +746,8 @@ window.BRAND = {
 <!-- deleted topics (audit, app only) -->
 <dialog id="dlgDel">
   <form method="dialog">
-    <h3>🗂 المواضيع المحذوفة</h3>
-    <p class="muted" style="margin-top:-6px">سجل للاطلاع فقط – يظهر في النظام ولا يُدرج في التقارير. لاسترجاع موضوع محذوف استخدم نسخة احتياطية.</p>
+    <h3>🗂 المواضيع والمهام المحذوفة</h3>
+    <p class="muted" style="margin-top:-6px">سجل للاطلاع فقط – يظهر في النظام ولا يُدرج في التقارير. للاسترجاع استخدم نسخة احتياطية.</p>
     <div id="delList" style="max-height:60vh;overflow:auto"></div>
     <div class="dlg-actions"><button class="btn" value="cancel">إغلاق</button></div>
   </form>
@@ -719,6 +789,35 @@ window.BRAND = {
   </form>
 </dialog>
 
+<!-- task dialog -->
+<dialog id="dlgTask">
+  <form id="taskForm" method="dialog" autocomplete="off">
+    <h3 id="taskFormTitle">مهمة جديدة</h3>
+    <div class="field"><label>عنوان المهمة *</label><input name="title" required></div>
+    <div class="field"><label>الوصف / التفاصيل</label><textarea name="description" rows="2"></textarea></div>
+    <div class="field"><label>الموضوع المرتبط</label><select name="topicId"></select></div>
+    <div class="row">
+      <div class="field"><label>المكلَّف</label><input name="owner" autocomplete="off"></div>
+      <div class="field"><label>الأولوية</label>
+        <select name="priority"><option value="high">عالية</option><option value="medium" selected>متوسطة</option><option value="low">منخفضة</option></select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field"><label>تاريخ البدء *</label><input type="date" name="openDate" required></div>
+      <div class="field"><label>تاريخ الاستحقاق</label><input type="date" name="dueDate"></div>
+    </div>
+    <div class="field" id="taskStatusField"><label>الحالة</label>
+      <select name="status"><option value="open">لم تبدأ</option><option value="progress">قيد التنفيذ</option><option value="hold">معلّقة</option></select>
+    </div>
+    <div class="field" id="taskStepsField"><label>الخطوات الفرعية (كل خطوة في سطر – اختياري)</label>
+      <textarea name="steps" rows="3" placeholder="تُحسب منها نسبة الإنجاز تلقائياً، ويمكن إضافتها لاحقاً من صفحة المهمة"></textarea></div>
+    <div class="dlg-actions">
+      <button type="button" class="btn" data-close>إلغاء</button>
+      <button class="btn primary" value="ok">حفظ</button>
+    </div>
+  </form>
+</dialog>
+
 <!-- delete PIN dialog -->
 <dialog id="dlgPin">
   <form id="pinForm" method="dialog" autocomplete="off">
@@ -737,10 +836,11 @@ window.BRAND = {
 <!-- close dialog -->
 <dialog id="dlgClose">
   <form id="closeForm" method="dialog" autocomplete="off">
-    <h3>إقفال الموضوع</h3>
-    <div class="field"><label>تاريخ الإقفال *</label><input type="date" name="date" required></div>
-    <div class="field"><label>ملخص الإقفال / النتيجة *</label><textarea name="text" required></textarea></div>
-    <div class="field"><label>أداة الإقفال</label><select name="tool" id="closeTool"></select></div>
+    <h3 id="closeTitle">إقفال الموضوع</h3>
+    <p id="closeWarn" class="hidden" style="color:var(--danger);margin-top:-6px"></p>
+    <div class="field"><label id="closeDateLbl">تاريخ الإقفال *</label><input type="date" name="date" required></div>
+    <div class="field"><label id="closeNoteLbl">ملخص الإقفال / النتيجة *</label><textarea name="text" required></textarea></div>
+    <div class="field"><label id="closeToolLbl">أداة الإقفال</label><select name="tool" id="closeTool"></select></div>
     <div class="row">
       <div class="field"><label>المنفذ (اختياري)</label><input name="by" autocomplete="off"></div>
       <div class="field"><label>المستلم (اختياري)</label><input name="to" autocomplete="off"></div>
@@ -748,7 +848,7 @@ window.BRAND = {
     <div class="field"><label>رقم الخطاب / المحضر / القرار (اختياري)</label><input name="docRef" autocomplete="off" placeholder="مثال: 1447/123"></div>
     <div class="dlg-actions">
       <button type="button" class="btn" data-close>إلغاء</button>
-      <button class="btn success" value="ok">تأكيد الإقفال</button>
+      <button class="btn success" value="ok" id="closeOk">تأكيد الإقفال</button>
     </div>
   </form>
 </dialog>
@@ -785,8 +885,8 @@ window.BRAND = {
     <div class="field"><label>أسلوب التقرير</label><div class="tpl-list" id="tplList"></div></div>
     <div class="field"><label>المحتوى</label>
       <div class="opt-list">
-        <label id="optSummary"><input type="checkbox" name="summary"><span>الملخص التنفيذي<small>المؤشرات والمخطط الزمني لكل المواضيع وأبرز المستجدات</small></span></label>
-        <label><input type="checkbox" name="details"><span>بيان تفصيلي لكل موضوع<small>صفحة لكل موضوع: بياناته ومساره الزمني وسجل إجراءاته</small></span></label>
+        <label id="optSummary"><input type="checkbox" name="summary"><span id="optSummaryTx">الملخص التنفيذي<small>المؤشرات والمخطط الزمني لكل المواضيع وأبرز المستجدات</small></span></label>
+        <label><input type="checkbox" name="details"><span id="optDetailsTx">بيان تفصيلي لكل موضوع<small>صفحة لكل موضوع: بياناته ومساره الزمني وسجل إجراءاته</small></span></label>
         <label><input type="checkbox" name="signatures"><span>خانات التوقيع (إعداد / مراجعة / اعتماد)<small>في نهاية التقرير – الأسلوب الرسمي</small></span></label>
       </div>
     </div>
@@ -808,9 +908,10 @@ window.BRAND = {
       <div class="field"><label>الإدارة / القسم</label><input name="dept"></div>
     </div>
     <div class="row">
-      <div class="field"><label>عنوان التقرير</label><input name="reportTitle"></div>
-      <div class="field"><label>الفترة (مثال: الربع الثالث 2026)</label><input name="period"></div>
+      <div class="field"><label>عنوان تقرير المواضيع</label><input name="reportTitle"></div>
+      <div class="field"><label>عنوان تقرير المهام</label><input name="taskReportTitle"></div>
     </div>
+    <div class="field"><label>الفترة (مثال: الربع الثالث 2026)</label><input name="period"></div>
     <div class="row">
       <div class="field"><label>إعداد</label><input name="preparedBy"></div>
       <div class="field"><label>رقم التقرير (للأسلوب الرسمي)</label><input name="docNo"></div>
@@ -1339,6 +1440,27 @@ const STATUS = {
 };
 const PRIORITY = { high: "عالية", medium: "متوسطة", low: "منخفضة" };
 
+/* tasks live next to topics in db.topics (kind: "task") so sharing, the audit log,
+   deletion and reports work the same way; they reuse the status keys with their own labels */
+const TASK_STATUS = { open: "لم تبدأ", progress: "قيد التنفيذ", hold: "معلّقة", closed: "منجزة" };
+const isTask = t => !!t && t.kind === "task";
+const stLabel = (status, kind) => kind === "task" ? TASK_STATUS[status] : STATUS[status].ar;
+const stAr = t => stLabel(t.status, t.kind);
+// words that change with the kind of item
+const WORDS = {
+  topic: { one: "موضوع", the: "الموضوع", many: "المواضيع", owner: "المسؤول", openDate: "تاريخ الفتح", closeDate: "تاريخ الإقفال",
+           closing: "الإقفال", close: "إقفال الموضوع", closeNote: "ملخص الإقفال", active: "غير مقفلة", closedPl: "مقفلة", newBtn: "＋ موضوع جديد" },
+  task:  { one: "مهمة", the: "المهمة", many: "المهام", owner: "المكلَّف", openDate: "تاريخ البدء", closeDate: "تاريخ الإنجاز",
+           closing: "الإنجاز", close: "إنجاز المهمة", closeNote: "ملخص الإنجاز", active: "غير منجزة", closedPl: "منجزة", newBtn: "＋ مهمة جديدة" },
+};
+const wordsOf = t => WORDS[isTask(t) ? "task" : "topic"];
+// progress of a task: from its checklist when it has one, otherwise the manual value
+const progressOf = t => {
+  if (t.status === "closed") return 100;
+  const c = t.checklist || [];
+  return c.length ? Math.round(c.filter(x => x.done).length / c.length * 100) : Math.max(0, Math.min(100, +t.progress || 0));
+};
+
 // event types (what kind of step it is); `manual` = selectable in the event form
 const EVT = {
   create:   { ar: "فتح الموضوع", color: "#1f4e79" },
@@ -1359,14 +1481,20 @@ const TOOLS = {
   visit:    { ar: "زيارة ميدانية",    emoji: "📋" },
   other:    { ar: "أخرى",            emoji: "•" },
 };
-const evTypeAr = e => (EVT[e.type] || EVT.update).ar;
-const evLabel = e => (EVT[e.type] || EVT.update).ar + (e.tool && TOOLS[e.tool] ? " · " + TOOLS[e.tool].ar : "");
+// system events of a task read differently ("إسناد المهمة" / "إنجاز"); pass the item when known
+const TASK_EVT = { create: "إسناد المهمة", close: "إنجاز" };
+const evTypeAr = (e, t) => (isTask(t) && TASK_EVT[e.type]) || (EVT[e.type] || EVT.update).ar;
+const evLabel = (e, t) => evTypeAr(e, t) + (e.tool && TOOLS[e.tool] ? " · " + TOOLS[e.tool].ar : "");
 const evColor = e => (EVT[e.type] || EVT.update).color;
 
 /* earlier versions stored the tool as the event type */
 const LEGACY_TYPES = { letter: ["followup", "letter"], meeting: ["action", "meeting"], decision: ["action", "decision"], inspection: ["action", "visit"] };
 function migrateTopics(topics) {
-  topics.forEach(t => { if (!PRIORITY[t.priority]) t.priority = "medium"; if (!t.events) t.events = []; });
+  topics.forEach(t => {
+    if (!PRIORITY[t.priority]) t.priority = "medium";
+    if (!t.events) t.events = [];
+    if (isTask(t)) { if (!Array.isArray(t.checklist)) t.checklist = []; if (t.topicId === undefined) t.topicId = ""; if (t.progress === undefined) t.progress = 0; }
+  });
   topics.forEach(t => (t.events || []).forEach(e => {
     const m = LEGACY_TYPES[e.type];
     if (m) { e.type = m[0]; if (!e.tool) e.tool = m[1]; }
@@ -1431,10 +1559,10 @@ function load() {
     const raw = localStorage.getItem(STORE_KEY);
     if (raw) {
       const d = JSON.parse(raw);
-      if (d && Array.isArray(d.topics)) return { seq: d.seq || d.topics.length, topics: migrateTopics(d.topics), settings: d.settings || {}, tomb: d.tomb || { t: {}, e: {} }, dellog: d.dellog || [] };
+      if (d && Array.isArray(d.topics)) return { seq: d.seq || d.topics.length, tseq: d.tseq || 0, topics: migrateTopics(d.topics), settings: d.settings || {}, tomb: d.tomb || { t: {}, e: {} }, dellog: d.dellog || [] };
     }
   } catch (e) { console.warn(e); }
-  return { seq: 0, topics: [], settings: {}, tomb: { t: {}, e: {} }, dellog: [] };
+  return { seq: 0, tseq: 0, topics: [], settings: {}, tomb: { t: {}, e: {} }, dellog: [] };
 }
 
 function save() {
@@ -1445,7 +1573,9 @@ function save() {
 }
 
 /* ================= model ================= */
-const getTopic = id => db.topics.find(t => t.id === id);
+const getTopic = id => db.topics.find(t => t.id === id);       // any item: topic or task
+const itemsOf = kind => db.topics.filter(t => (kind === "task") === isTask(t));
+const linkedTasks = topicId => db.topics.filter(t => isTask(t) && t.topicId === topicId).sort((a, b) => a.ref.localeCompare(b.ref));
 
 function sortedEvents(t) {
   return [...t.events].sort((a, b) => a.date.localeCompare(b.date) || a.seq - b.seq);
@@ -1486,22 +1616,55 @@ function createTopic(data) {
   return t;
 }
 
-/* ================= list view ================= */
-const ui = { view: "list", current: null, editingEvent: null };
+function createTask(data) {
+  db.tseq = (db.tseq || 0) + 1;
+  const t = {
+    id: uid(),
+    kind: "task",
+    ref: "T-" + String(db.tseq).padStart(3, "0"),
+    title: data.title.trim(),
+    description: data.description || "",
+    topicId: data.topicId || "",
+    owner: data.owner || "",
+    priority: data.priority || "medium",
+    status: data.status || "open",
+    openDate: data.openDate || todayISO(),
+    dueDate: data.dueDate || "",
+    closeDate: "",
+    closeNote: "",
+    progress: +data.progress || 0,
+    checklist: (data.checklist || []).map(text => ({ id: uid(), text, done: false })),
+    events: [],
+  };
+  addEvent(t, { date: t.openDate, type: "create", text: "إسناد المهمة" + (t.owner ? " إلى " + t.owner : "") + (t.description ? ": " + t.description : "") });
+  db.topics.push(t);
+  return t;
+}
 
+/* ================= list view ================= */
+const TAB_KEY = "topicTracker.tab";
+const ui = { view: "list", current: null, editingEvent: null, tab: (() => { try { return localStorage.getItem(TAB_KEY) === "tasks" ? "tasks" : "topics"; } catch (e) { return "topics"; } })() };
+const tabKind = () => ui.tab === "tasks" ? "task" : "topic";
+
+// items of the current tab after the list filters (also the scope of the PDF report and Excel)
 function filteredTopics() {
   const q = $("#fSearch").value.trim().toLowerCase();
   const st = $("#fStatus").value;
   const cat = $("#fCategory").value;
   const sort = $("#fSort").value;
+  const kind = tabKind(), link = kind === "task" ? $("#fLink").value : "";
 
-  let arr = db.topics.filter(t => {
+  let arr = itemsOf(kind).filter(t => {
     if (st === "active" && t.status === "closed") return false;
     if (st === "overdue" && !isOverdue(t)) return false;
     if (STATUS[st] && t.status !== st) return false;
-    if (cat && t.category !== cat) return false;
+    if (cat && (kind === "task" ? t.owner : t.category) !== cat) return false;
+    if (link === "linked" && !getTopic(t.topicId)) return false;
+    if (link === "free" && getTopic(t.topicId)) return false;
     if (q) {
-      const hay = [t.ref, t.title, t.description, t.owner, t.party, t.category, ...t.events.map(e => e.text + " " + e.by + " " + (e.to || "") + " " + (e.docRef || "") + " " + evLabel(e))].join(" ").toLowerCase();
+      const tp = isTask(t) ? getTopic(t.topicId) : null;
+      const hay = [t.ref, t.title, t.description, t.owner, t.party, t.category, tp ? tp.ref + " " + tp.title : "", ...(t.checklist || []).map(c => c.text),
+        ...t.events.map(e => e.text + " " + e.by + " " + (e.to || "") + " " + (e.docRef || "") + " " + evLabel(e, t))].join(" ").toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -1518,30 +1681,51 @@ function filteredTopics() {
 }
 
 function renderStats() {
-  const c = { all: db.topics.length, active: 0, open: 0, progress: 0, hold: 0, closed: 0, overdue: 0 };
-  db.topics.forEach(t => { c[t.status]++; if (t.status !== "closed") c.active++; if (isOverdue(t)) c.overdue++; });
+  const kind = tabKind(), items = itemsOf(kind), W = WORDS[kind];
+  const c = { all: items.length, active: 0, open: 0, progress: 0, hold: 0, closed: 0, overdue: 0 };
+  items.forEach(t => { c[t.status]++; if (t.status !== "closed") c.active++; if (isOverdue(t)) c.overdue++; });
   const cur = $("#fStatus").value;
   const tiles = [
-    ["all", "إجمالي المواضيع", "var(--ink)"],
-    ["active", "غير مقفلة", "var(--brand)"],
-    ["progress", "قيد الإجراء", "var(--progress)"],
+    ["all", "إجمالي " + W.many, "var(--ink)"],
+    ["active", W.active, "var(--brand)"],
+    ["progress", stLabel("progress", kind), "var(--progress)"],
     ["hold", "معلّقة", "var(--hold)"],
     ["overdue", "متأخرة", "var(--danger)"],
-    ["closed", "مقفلة", "var(--closed)"],
+    ["closed", W.closedPl, "var(--closed)"],
   ];
   $("#stats").innerHTML = tiles.map(([k, l, col]) =>
     `<div class="stat ${cur === k ? "active" : ""}" data-k="${k}"><div class="n" style="color:${col}">${c[k]}</div><div class="l">${l}</div></div>`).join("");
 }
 
+// topics: filter by category; tasks: by assignee
 function renderCategories() {
-  const cats = [...new Set(db.topics.map(t => t.category).filter(Boolean))].sort();
+  const task = tabKind() === "task";
+  const cats = [...new Set(itemsOf(tabKind()).map(t => task ? t.owner : t.category).filter(Boolean))].sort();
   const sel = $("#fCategory"), cur = sel.value;
-  sel.innerHTML = `<option value="">كل التصنيفات</option>` + cats.map(c => `<option>${esc(c)}</option>`).join("");
+  sel.innerHTML = `<option value="">${task ? "كل المكلَّفين" : "كل التصنيفات"}</option>` + cats.map(c => `<option>${esc(c)}</option>`).join("");
   sel.value = cats.includes(cur) ? cur : "";
 }
 
+// tab switch: labels of the shared filter controls follow the kind
+function renderTabs() {
+  const kind = tabKind(), W = WORDS[kind];
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === ui.tab));
+  $("#tabNTopics").textContent = itemsOf("topic").length;
+  $("#tabNTasks").textContent = itemsOf("task").length;
+  const o = $("#fStatus").options;
+  [["active", "كل " + W.active], ["all", "الكل"], ["open", stLabel("open", kind)], ["progress", stLabel("progress", kind)], ["hold", stLabel("hold", kind)], ["closed", stLabel("closed", kind)], ["overdue", "متأخر عن الاستحقاق"]]
+    .forEach(([v, l]) => { const x = [...o].find(op => op.value === v); if (x) x.textContent = l; });
+  $("#fSort").options[1].textContent = kind === "task" ? "تاريخ البدء" : "تاريخ الفتح";
+  $("#fLink").classList.toggle("hidden", kind !== "task");
+  $("#fSearch").placeholder = kind === "task" ? "بحث في المهام والخطوات والأحداث…" : "بحث في العنوان أو الوصف أو الأحداث…";
+  $("#btnNew").textContent = W.newBtn;
+}
+
+const progressHTML = t => { const p = progressOf(t); return `<div class="pbar"><span class="tr"><i style="width:${p}%"></i></span><b>${p}%</b>${(t.checklist || []).length ? `<span>☑ ${t.checklist.filter(x => x.done).length}/${t.checklist.length} خطوات</span>` : ""}</div>`; };
+const topicLinkHTML = t => { const tp = getTopic(t.topicId); return tp ? `<span class="link-topic" onclick="event.stopPropagation();showDetail('${tp.id}')">📁 ${esc(tp.ref)} – ${esc(tp.title)}</span>` : "مهمة مستقلة"; };
+
 function statusBadges(t) {
-  let h = `<span class="badge s-${t.status}">${STATUS[t.status].ar}</span>`;
+  let h = `<span class="badge s-${t.status}">${stAr(t)}</span>`;
   if (isOverdue(t)) h += ` <span class="badge overdue">متأخر ${daysBetween(t.dueDate, todayISO())} يوم</span>`;
   return h;
 }
@@ -1559,21 +1743,44 @@ function renderHeader() {
 
 function renderList() {
   renderHeader();
+  renderTabs();
   renderStats();
   renderCategories();
   renderDeletedLink();
   renderBackupDue();
   const arr = filteredTopics();
   if (!db.topics.length) {
-    $("#list").innerHTML = `<div class="empty">لا توجد مواضيع بعد.<br><br>
+    $("#list").innerHTML = `<div class="empty">لا توجد مواضيع أو مهام بعد.<br><br>
       <button class="btn primary" onclick="openTopicDialog()">＋ سجّل أول موضوع</button>
+      <button class="btn primary" onclick="openTaskDialog()">＋ سجّل أول مهمة</button>
       <button class="btn" onclick="loadDemo()">تحميل بيانات تجريبية</button></div>`;
+    return;
+  }
+  if (!itemsOf(tabKind()).length) {
+    $("#list").innerHTML = tabKind() === "task"
+      ? `<div class="empty">لا توجد مهام بعد.<br><br><button class="btn primary" onclick="openTaskDialog()">＋ سجّل أول مهمة</button></div>`
+      : `<div class="empty">لا توجد مواضيع بعد.<br><br><button class="btn primary" onclick="openTopicDialog()">＋ سجّل أول موضوع</button></div>`;
     return;
   }
   if (!arr.length) { $("#list").innerHTML = `<div class="empty">لا توجد نتائج مطابقة للتصفية الحالية.</div>`; return; }
 
   $("#list").innerHTML = arr.map(t => {
     const le = lastEvent(t);
+    if (isTask(t)) return `<div class="topic st-${t.status}" data-id="${t.id}">
+      <div class="row1"><span class="ref">${esc(t.ref)}</span><span class="title">${esc(t.title)}</span>${statusBadges(t)}
+        ${t.priority === "high" ? `<span class="badge light">أولوية عالية</span>` : ""}</div>
+      <div class="meta">
+        ${t.owner ? `<span>👤 ${esc(t.owner)}</span>` : ""}
+        <span>${topicLinkHTML(t)}</span>
+        <span>📅 بدأت ${fmt(t.openDate)}</span>
+        ${t.dueDate ? `<span>⏳ الاستحقاق ${fmt(t.dueDate)}</span>` : ""}
+        ${t.status === "closed" ? `<span>✔ أُنجزت ${fmt(t.closeDate)}</span>` : ""}
+        <span>📌 ${t.events.length} حدث</span>
+      </div>
+      ${progressHTML(t)}
+      ${le && le.type !== "create" ? `<div class="last"><b>آخر مستجد (${fmt(le.date)} – ${evLabel(le, t)}):</b> ${esc(le.text.length > 160 ? le.text.slice(0, 160) + "…" : le.text)}${(le.uBy || le.cBy) ? ` <span class="who" style="display:inline">— ✍ ${esc(le.uBy || le.cBy)}</span>` : ""}</div>` : ""}
+    </div>`;
+    const tk = linkedTasks(t.id), tkOpen = tk.filter(x => x.status !== "closed").length;
     return `<div class="topic st-${t.status}" data-id="${t.id}">
       <div class="row1"><span class="ref">${esc(t.ref)}</span><span class="title">${esc(t.title)}</span>${statusBadges(t)}
         ${t.priority === "high" ? `<span class="badge light">أولوية عالية</span>` : ""}</div>
@@ -1585,8 +1792,9 @@ function renderList() {
         ${t.status === "closed" ? `<span>✔ أُقفل ${fmt(t.closeDate)}</span>` : ""}
         <span>⏱ ${ageDays(t)} يوم</span>
         <span>📌 ${t.events.length} حدث</span>
+        ${tk.length ? `<span>✅ ${tk.length - tkOpen}/${tk.length} مهام منجزة</span>` : ""}
       </div>
-      ${le ? `<div class="last"><b>آخر مستجد (${fmt(le.date)} – ${evLabel(le)}):</b> ${esc(le.text.length > 160 ? le.text.slice(0, 160) + "…" : le.text)}${(le.uBy || le.cBy) ? ` <span class="who" style="display:inline">— ✍ ${esc(le.uBy || le.cBy)}</span>` : ""}</div>` : ""}
+      ${le ? `<div class="last"><b>آخر مستجد (${fmt(le.date)} – ${evLabel(le, t)}):</b> ${esc(le.text.length > 160 ? le.text.slice(0, 160) + "…" : le.text)}${(le.uBy || le.cBy) ? ` <span class="who" style="display:inline">— ✍ ${esc(le.uBy || le.cBy)}</span>` : ""}</div>` : ""}
     </div>`;
   }).join("");
 }
@@ -1601,7 +1809,7 @@ function timelineHTML(t, withTools) {
         <button title="تعديل" onclick="editEvent('${e.id}')">✎</button>
         ${e.type !== "create" ? `<button title="حذف (يتطلب الرقم السري)" onclick="deleteEvent('${e.id}')">🗑</button>` : ""}</span>` : "";
     return `<div class="ev" style="--c:${evColor(e)}">
-      <div class="h"><span class="d">${fmt(e.date)}</span><span class="t">${evTypeAr(e)}</span>
+      <div class="h"><span class="d">${fmt(e.date)}</span><span class="t">${evTypeAr(e, t)}</span>
         ${e.tool && TOOLS[e.tool] ? `<span class="tool">${TOOLS[e.tool].emoji} ${TOOLS[e.tool].ar}</span>` : ""}
         ${e.docRef ? `<span class="tool">📎 رقم: <bdi>${esc(e.docRef)}</bdi></span>` : ""}
         ${e.by || e.to ? `<span class="by">${e.by ? "المنفذ: " + esc(e.by) : ""}${e.by && e.to ? " ← " : ""}${e.to ? "المستلم: " + esc(e.to) : ""}</span>` : ""}
@@ -1627,10 +1835,13 @@ const stampText = ms => { if (!ms) return ""; const d = new Date(ms); return `${
 const AUDIT_TOPIC = { title: "العنوان", description: "الوصف", category: "التصنيف", party: "الجهة ذات العلاقة", owner: "المسؤول",
   priority: "الأولوية", status: "الحالة", openDate: "تاريخ الفتح", dueDate: "تاريخ الاستحقاق", closeDate: "تاريخ الإقفال",
   closeNote: "ملخص الإقفال", nextSteps: "الخطوات التالية", risks: "المخاطر", decision: "القرار المطلوب" };
+const AUDIT_TASK = { ...AUDIT_TOPIC, owner: "المكلَّف", openDate: "تاريخ البدء", closeDate: "تاريخ الإنجاز", closeNote: "ملخص الإنجاز", topicId: "الموضوع المرتبط", progress: "نسبة الإنجاز" };
 const AUDIT_EVENT = { date: "التاريخ", type: "النوع", tool: "الأداة", docRef: "رقم الخطاب / المحضر / القرار", text: "الوصف", by: "المنفذ", to: "المستلم" };
-function auditVal(f, v) {
+function auditVal(f, v, kind) {
   if (v === "" || v == null) return "—";
-  if (f === "status") return (STATUS[v] || {}).ar || v;
+  if (f === "status") return STATUS[v] ? stLabel(v, kind) : v;
+  if (f === "topicId") { const tp = getTopic(v); return tp ? `${tp.ref} – ${tp.title}` : "موضوع محذوف"; }
+  if (f === "progress") return v + "%";
   if (f === "priority") return PRIORITY[v] || v;
   if (f === "type") return (EVT[v] || {}).ar || v;
   if (f === "tool") return (TOOLS[v] || {}).ar || v;
@@ -1638,11 +1849,17 @@ function auditVal(f, v) {
   return v.length > 140 ? v.slice(0, 140) + "…" : v;
 }
 const auditQ = v => `<q>${esc(v)}</q>`;
-function auditText(x) {
-  const evt = () => `حدث ${x.d ? fmt(x.d) : ""}${x.ty && EVT[x.ty] ? " («" + EVT[x.ty].ar + "»)" : ""}`;
+function auditText(x, t) {
+  const kind = isTask(t) ? "task" : "topic", L = kind === "task" ? AUDIT_TASK : AUDIT_TOPIC;
+  const evt = () => `حدث ${x.d ? fmt(x.d) : ""}${x.ty && EVT[x.ty] ? " («" + evTypeAr({ type: x.ty }, t) + "»)" : ""}`;
   switch (x.a) {
-    case "create": return "أنشأ الموضوع";
-    case "edit": return `عدّل ${AUDIT_TOPIC[x.f] || x.f}: ${auditQ(auditVal(x.f, x.from))} ← ${auditQ(auditVal(x.f, x.to))}`;
+    case "create": return kind === "task" ? "أنشأ المهمة" : "أنشأ الموضوع";
+    case "edit": return `عدّل ${L[x.f] || x.f}: ${auditQ(auditVal(x.f, x.from, kind))} ← ${auditQ(auditVal(x.f, x.to, kind))}`;
+    case "chk_add": return `أضاف خطوة فرعية: ${auditQ(x.x)}`;
+    case "chk_del": return `حذف خطوة فرعية: ${auditQ(x.x)}`;
+    case "chk_done": return `أنجز خطوة فرعية: ${auditQ(x.x)}`;
+    case "chk_undo": return `ألغى إنجاز خطوة فرعية: ${auditQ(x.x)}`;
+    case "chk_edit": return `عدّل خطوة فرعية: ${auditQ(x.from)} ← ${auditQ(x.to)}`;
     case "ev_add": return `أضاف ${evt()}${x.x ? ": " + auditQ(auditVal("text", x.x)) : ""}`;
     case "ev_edit": return `عدّل ${AUDIT_EVENT[x.f] || x.f} في ${evt()}: ${auditQ(auditVal(x.f, x.from))} ← ${auditQ(auditVal(x.f, x.to))}`;
     case "ev_del": return `حذف ${evt()}${x.x ? ": " + auditQ(auditVal("text", x.x)) : ""}`;
@@ -1653,7 +1870,7 @@ function renderAudit(t) {
   const el = $("#detailAudit"), log = (t.log || []).slice().sort((a, b) => b.at - a.at);
   const open = el.open;
   el.innerHTML = `<summary>📜 سجل التعديلات (${log.length})</summary>
-    ${log.length ? `<ol>${log.map(x => `<li>${auditText(x)}<span class="w">✍ ${esc(x.by || "مستخدم غير معرّف")} · ${stampText(x.at)}</span></li>`).join("")}</ol>`
+    ${log.length ? `<ol>${log.map(x => `<li>${auditText(x, t)}<span class="w">✍ ${esc(x.by || "مستخدم غير معرّف")} · ${stampText(x.at)}</span></li>`).join("")}</ol>`
       : `<p class="note">لا توجد تعديلات مسجّلة بعد.</p>`}
     <p class="note">يظهر هذا السجل في النظام فقط ولا يُدرج في التقارير أو ملف Excel. تُسجَّل الأسماء عند تحديد اسم المستخدم في «المشاركة».</p>`;
   el.open = open;
@@ -1661,11 +1878,11 @@ function renderAudit(t) {
 function renderDeletedLink() {
   const n = (db.dellog || []).length, b = $("#btnDeleted");
   b.classList.toggle("hidden", !n);
-  b.textContent = `🗂 المواضيع المحذوفة (${n})`;
+  b.textContent = `🗂 المحذوفات من المواضيع والمهام (${n})`;
 }
 $("#btnDeleted").onclick = () => {
   const arr = (db.dellog || []).slice().sort((a, b) => b.at - a.at);
-  $("#delList").innerHTML = `<table><thead><tr><th>المرجع</th><th>الموضوع</th><th>حذفه</th><th>الوقت</th></tr></thead><tbody>
+  $("#delList").innerHTML = `<table><thead><tr><th>المرجع</th><th>العنوان</th><th>حذفه</th><th>الوقت</th></tr></thead><tbody>
     ${arr.map(x => `<tr><td><bdi>${esc(x.ref || "—")}</bdi></td><td>${esc(x.title || "—")}</td><td>${esc(x.by || "مستخدم غير معرّف")}</td><td>${stampText(x.at)}</td></tr>`).join("")}</tbody></table>`;
   $("#dlgDel").showModal();
 };
@@ -1673,35 +1890,109 @@ $("#btnDeleted").onclick = () => {
 function renderDetail() {
   const t = getTopic(ui.current);
   if (!t) { showList(); return; }
-  const closed = t.status === "closed";
-  $("#detailHead").innerHTML = `
-    <div class="row1" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-      <span class="muted" style="font-family:Consolas,monospace">${esc(t.ref)}</span>${statusBadges(t)}
-      <span class="badge light">أولوية ${PRIORITY[t.priority]}</span></div>
-    <h2>${esc(t.title)}</h2>
-    <div class="kv">
+  const closed = t.status === "closed", task = isTask(t), W = wordsOf(t);
+  const kv = task ? `
+      <div><span>المكلَّف</span>${esc(t.owner) || "—"}</div>
+      <div><span>الموضوع المرتبط</span>${topicLinkHTML(t)}</div>
+      <div><span>تاريخ البدء</span>${fmt(t.openDate)}</div>
+      <div><span>تاريخ الاستحقاق</span>${fmt(t.dueDate)}</div>
+      <div><span>تاريخ الإنجاز</span>${fmt(t.closeDate)}</div>
+      <div><span>المدة</span>${ageDays(t)} يوم${closed ? "" : " (حتى اليوم)"}</div>`
+    : `
       <div><span>التصنيف</span>${esc(t.category) || "—"}</div>
       <div><span>الجهة ذات العلاقة</span>${esc(t.party) || "—"}</div>
       <div><span>المسؤول</span>${esc(t.owner) || "—"}</div>
       <div><span>تاريخ الفتح</span>${fmt(t.openDate)}</div>
       <div><span>تاريخ الاستحقاق</span>${fmt(t.dueDate)}</div>
       <div><span>تاريخ الإقفال</span>${fmt(t.closeDate)}</div>
-      <div><span>المدة</span>${ageDays(t)} يوم${closed ? "" : " (حتى اليوم)"}</div>
+      <div><span>المدة</span>${ageDays(t)} يوم${closed ? "" : " (حتى اليوم)"}</div>`;
+  $("#detailHead").innerHTML = `
+    <div class="row1" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <span class="badge light">${task ? "✅ مهمة" : "📁 موضوع"}</span>
+      <span class="muted" style="font-family:Consolas,monospace">${esc(t.ref)}</span>${statusBadges(t)}
+      <span class="badge light">أولوية ${PRIORITY[t.priority]}</span></div>
+    <h2>${esc(t.title)}</h2>
+    <div class="kv">${kv}
       ${t.cBy ? `<div><span>سجّله</span>${esc(t.cBy)}${t.cAt ? " · " + stampText(t.cAt) : ""}</div>` : ""}
       ${t.uBy ? `<div><span>آخر تعديل</span>${esc(t.uBy)} · ${stampText(t.uAt)}</div>` : ""}
     </div>
+    ${task ? `<div style="margin-top:10px">${progressHTML(t)}</div>` : ""}
     ${t.description ? `<div class="desc">${esc(t.description)}</div>` : ""}
     <div class="actions">
-      <button class="btn" onclick="openTopicDialog('${t.id}')">✎ تعديل البيانات</button>
+      <button class="btn" onclick="${task ? "openTaskDialog" : "openTopicDialog"}('${t.id}')">✎ تعديل البيانات</button>
       ${closed ? `<button class="btn" onclick="reopenTopic()">↺ إعادة فتح</button>`
-               : `<button class="btn success" onclick="openCloseDialog()">✔ إقفال الموضوع</button>`}
-      <button class="btn" onclick="openReportDialog([getTopic(ui.current)])">📄 تقرير PDF للموضوع</button>
-      <button class="btn" onclick="exportExcel([getTopic(ui.current)])">⬇ Excel للموضوع</button>
-      <button class="btn danger" onclick="deleteTopic()">🔒 حذف الموضوع</button>
+               : `<button class="btn success" onclick="openCloseDialog()">✔ ${W.close}</button>`}
+      ${task ? "" : `<button class="btn" onclick="openTaskDialog(null, '${t.id}')">＋ مهمة لهذا الموضوع</button>`}
+      <button class="btn" onclick="openReportDialog([getTopic(ui.current)])">📄 تقرير PDF ${task ? "للمهمة" : "للموضوع"}</button>
+      <button class="btn" onclick="exportExcel([getTopic(ui.current)])">⬇ Excel ${task ? "للمهمة" : "للموضوع"}</button>
+      <button class="btn danger" onclick="deleteTopic()">🔒 حذف ${W.the}</button>
     </div>`;
+  $("#timelineTitle").textContent = "المخطط الزمني " + (task ? "للمهمة" : "للموضوع");
   $("#detailTimeline").innerHTML = timelineHTML(t, true);
+  renderChecklist(t);
+  renderTopicTasks(t);
   renderAudit(t);
   $("#eventPanel").classList.toggle("hidden", closed && !ui.editingEvent);
+}
+
+/* ---------- task: sub-steps (checklist) or a manual progress value ---------- */
+function renderChecklist(t) {
+  const el = $("#chkPanel");
+  el.classList.toggle("hidden", !isTask(t));
+  if (!isTask(t)) return;
+  const c = t.checklist || [], done = c.filter(x => x.done).length, closed = t.status === "closed";
+  el.innerHTML = `<div class="panel-head"><h3>☑ الخطوات الفرعية ${c.length ? `(${done}/${c.length})` : ""}</h3>${progressHTML(t)}</div>
+    ${c.length ? `<ul class="chk-list">${c.map(x => `<li class="${x.done ? "done" : ""}">
+        <input type="checkbox" ${x.done ? "checked" : ""} ${closed ? "disabled" : ""} onchange="toggleStep('${x.id}', this.checked)">
+        <span>${esc(x.text)}</span>${x.done && x.doneAt ? `<small class="muted">${fmt(x.doneAt)}</small>` : ""}
+        ${closed ? "" : `<button type="button" title="حذف الخطوة" onclick="removeStep('${x.id}')">✕</button>`}</li>`).join("")}</ul>`
+      : `<p class="muted" style="margin:0 0 8px">لا توجد خطوات فرعية. أضف خطوات لتُحسب نسبة الإنجاز تلقائياً، أو حدّد النسبة يدوياً.</p>`}
+    ${closed ? "" : `<form class="chk-add" onsubmit="event.preventDefault();addStep(this.step.value);this.reset()">
+        <input name="step" placeholder="خطوة فرعية جديدة…" autocomplete="off"><button class="btn">＋ إضافة خطوة</button></form>
+      ${c.length ? "" : `<label class="manual-prog">نسبة الإنجاز اليدوية: <input type="range" min="0" max="100" step="5" value="${progressOf(t)}"
+        oninput="this.nextElementSibling.textContent=this.value+'%'" onchange="setProgress(this.value)"><b>${progressOf(t)}%</b></label>`}`}`;
+}
+function curTask() { const t = getTopic(ui.current); return isTask(t) ? t : null; }
+function addStep(text) {
+  const t = curTask(); text = (text || "").trim();
+  if (!t || !text) return;
+  t.checklist = [...(t.checklist || []), { id: uid(), text, done: false }];
+  save(); renderDetail();
+}
+function toggleStep(id, done) {
+  const t = curTask(); if (!t) return;
+  t.checklist = t.checklist.map(x => x.id === id ? { ...x, done, doneAt: done ? todayISO() : "" } : x);
+  if (done && t.status === "open") t.status = "progress";
+  save(); renderDetail();
+  if (t.checklist.every(x => x.done)) toast("اكتملت جميع الخطوات – يمكنك الآن «إنجاز المهمة»");
+}
+function removeStep(id) {
+  const t = curTask(); if (!t) return;
+  const x = t.checklist.find(c => c.id === id);
+  if (!x || !confirm(`حذف الخطوة «${x.text}»؟`)) return;
+  t.checklist = t.checklist.filter(c => c.id !== id);
+  save(); renderDetail();
+}
+function setProgress(v) {
+  const t = curTask(); if (!t) return;
+  t.progress = Math.max(0, Math.min(100, +v || 0));
+  if (t.progress > 0 && t.status === "open") t.status = "progress";
+  save(); renderDetail();
+}
+
+/* ---------- topic: its tasks ---------- */
+function renderTopicTasks(t) {
+  const el = $("#topicTasks");
+  el.classList.toggle("hidden", isTask(t));
+  if (isTask(t)) return;
+  const tk = linkedTasks(t.id), done = tk.filter(x => x.status === "closed").length;
+  el.innerHTML = `<div class="panel-head"><h3>✅ مهام الموضوع ${tk.length ? `(${done} منجزة من ${tk.length})` : ""}</h3>
+      <button class="btn small" onclick="openTaskDialog(null, '${t.id}')">＋ مهمة لهذا الموضوع</button></div>
+    ${tk.length ? `<div class="task-rows">${tk.map(x => `<div class="task-row" onclick="ui.backTo='${t.id}';showDetail('${x.id}', true)">
+        <span class="ref">${esc(x.ref)}</span>
+        <div><b>${esc(x.title)}</b> ${statusBadges(x)}<div class="m">${x.owner ? "👤 " + esc(x.owner) + " · " : ""}${x.dueDate ? "⏳ " + fmt(x.dueDate) : "بدون استحقاق"}</div></div>
+        ${progressHTML(x)}</div>`).join("")}</div>`
+      : `<p class="muted" style="margin:0">لا توجد مهام مرتبطة بهذا الموضوع.</p>`}`;
 }
 
 function resetEventForm() {
@@ -1760,7 +2051,7 @@ $("#eventForm").addEventListener("submit", ev => {
     if (e.type === "close") { t.closeDate = e.date; t.closeNote = e.text; }
     toast("تم تعديل الحدث");
   } else {
-    if (data.date < t.openDate && !confirm("تاريخ الحدث يسبق تاريخ فتح الموضوع. متابعة؟")) return;
+    if (data.date < t.openDate && !confirm(`تاريخ الحدث يسبق ${wordsOf(t).openDate} ${wordsOf(t).the}. متابعة؟`)) return;
     addEvent(t, data);
     if (t.status === "open" && data.type !== "followup") t.status = "progress";
     toast("تمت إضافة الحدث");
@@ -1814,11 +2105,68 @@ $("#topicForm").addEventListener("submit", ev => {
   }
 });
 
+/* ================= task dialog ================= */
+let editingTaskId = null;
+
+function openTaskDialog(id, topicId) {
+  editingTaskId = id || null;
+  const f = $("#taskForm"), t = id ? getTopic(id) : null;
+  f.reset();
+  $("#taskFormTitle").textContent = t ? `تعديل المهمة ${t.ref}` : "مهمة جديدة";
+  $("#taskStatusField").classList.toggle("hidden", !!(t && t.status === "closed"));
+  $("#taskStepsField").classList.toggle("hidden", !!t);       // steps of an existing task are edited on its page
+  const cur = t ? t.topicId : topicId || "";
+  const opts = itemsOf("topic").filter(x => x.status !== "closed" || x.id === cur).sort((a, b) => a.ref.localeCompare(b.ref));
+  f.topicId.innerHTML = `<option value="">— مهمة مستقلة (بدون موضوع) —</option>` + opts.map(x => `<option value="${x.id}">${esc(x.ref)} – ${esc(x.title)}${x.status === "closed" ? " (مقفل)" : ""}</option>`).join("");
+  f.topicId.value = cur && getTopic(cur) ? cur : "";
+  if (t) {
+    ["title", "description", "owner", "priority", "openDate", "dueDate"].forEach(k => f[k].value = t[k] || "");
+    if (t.status !== "closed") f.status.value = t.status;
+  } else f.openDate.value = todayISO();
+  refreshHijriHints();
+  $("#dlgTask").showModal();
+  f.title.focus();
+}
+
+$("#taskForm").addEventListener("submit", ev => {
+  if (ev.submitter?.value !== "ok") return;
+  const f = ev.target;
+  const data = Object.fromEntries(["title", "description", "topicId", "owner", "priority", "openDate", "dueDate", "status"].map(k => [k, f[k].value.trim()]));
+  if (editingTaskId) {
+    const t = getTopic(editingTaskId);
+    if (!t) { alert("تعذّر حفظ التعديل: حُذفت هذه المهمة من جهاز آخر."); showList(); return; }
+    const oldStatus = t.status;
+    ["title", "description", "topicId", "owner", "priority", "dueDate"].forEach(k => t[k] = data[k]);
+    if (data.openDate !== t.openDate) {
+      t.openDate = data.openDate;
+      const ce = t.events.find(e => e.type === "create"); if (ce) ce.date = data.openDate;
+    }
+    if (oldStatus !== "closed" && data.status !== oldStatus) {
+      t.status = data.status;
+      addEvent(t, { date: todayISO(), type: "status", text: `تغيير الحالة من «${TASK_STATUS[oldStatus]}» إلى «${TASK_STATUS[data.status]}»` });
+    }
+    save(); renderDetail(); toast("تم حفظ التعديلات");
+  } else {
+    const t = createTask({ ...data, checklist: lines(f.steps.value) });
+    const back = ui.view === "detail" && ui.current === data.topicId ? data.topicId : null;
+    save(); ui.backTo = back; showDetail(t.id, true); toast(`تم تسجيل المهمة ${t.ref}`);
+  }
+});
+
 document.querySelectorAll("dialog [data-close]").forEach(b => b.onclick = () => b.closest("dialog").close());
 
 /* ================= close / reopen / delete ================= */
 function openCloseDialog() {
+  const t = getTopic(ui.current), W = wordsOf(t), task = isTask(t);
   const f = $("#closeForm"); f.reset(); f.date.value = todayISO();
+  $("#closeTitle").textContent = W.close;
+  $("#closeDateLbl").textContent = W.closeDate + " *";
+  $("#closeNoteLbl").textContent = W.closeNote + " / النتيجة *";
+  $("#closeToolLbl").textContent = "أداة " + W.closing;
+  $("#closeOk").textContent = "تأكيد " + W.closing;
+  const open = task ? (t.checklist || []).filter(x => !x.done).length : linkedTasks(t.id).filter(x => x.status !== "closed").length;
+  $("#closeWarn").textContent = !open ? "" : task ? `⚠ لم تُنجز ${open} من الخطوات الفرعية بعد.` : `⚠ يوجد ${open} من مهام هذا الموضوع لم تُنجز بعد – تبقى مفتوحة بعد إقفال الموضوع.`;
+  $("#closeWarn").classList.toggle("hidden", !open);
   $("#closeTool").innerHTML = `<option value="">— بدون —</option>` + Object.entries(TOOLS).map(([k, v]) => `<option value="${k}">${v.emoji} ${v.ar}</option>`).join("");
   refreshHijriHints();
   $("#dlgClose").showModal(); f.text.focus();
@@ -1828,10 +2176,10 @@ $("#closeForm").addEventListener("submit", ev => {
   if (ev.submitter?.value !== "ok") return;
   const f = ev.target, t = getTopic(ui.current);
   if (!t) { showList(); return; }
-  if (f.date.value < t.openDate) { ev.preventDefault(); alert("تاريخ الإقفال يسبق تاريخ الفتح."); return; }
+  if (f.date.value < t.openDate) { ev.preventDefault(); alert(`${wordsOf(t).closeDate} يسبق ${wordsOf(t).openDate}.`); return; }
   t.status = "closed"; t.closeDate = f.date.value; t.closeNote = f.text.value.trim();
   addEvent(t, { date: t.closeDate, type: "close", text: t.closeNote, by: f.by.value.trim(), to: f.to.value.trim(), docRef: f.docRef.value.trim(), tool: f.tool.value });
-  save(); resetEventForm(); renderDetail(); toast("تم إقفال الموضوع");
+  save(); resetEventForm(); renderDetail(); toast(isTask(t) ? "تم إنجاز المهمة" : "تم إقفال الموضوع");
 });
 
 function reopenTopic() {
@@ -1839,8 +2187,8 @@ function reopenTopic() {
   const reason = prompt("سبب إعادة الفتح:");
   if (reason === null) return;
   t.status = "progress"; t.closeDate = ""; t.closeNote = "";
-  addEvent(t, { date: todayISO(), type: "reopen", text: reason || "إعادة فتح الموضوع" });
-  save(); resetEventForm(); renderDetail(); toast("تمت إعادة فتح الموضوع");
+  addEvent(t, { date: todayISO(), type: "reopen", text: reason || "إعادة فتح " + wordsOf(t).the });
+  save(); resetEventForm(); renderDetail(); toast("تمت إعادة فتح " + wordsOf(t).the);
 }
 
 /* deleting a topic needs the PIN; only its SHA-256 fingerprint is stored here */
@@ -1878,22 +2226,30 @@ $("#pinForm").addEventListener("submit", async ev => {
 });
 
 function deleteTopic() {
-  const t = getTopic(ui.current);
-  requirePin("حذف الموضوع", `${t.ref} – ${t.title} (سيُحذف نهائياً مع كل أحداثه)`, "حذف نهائي", () => {
+  const t = getTopic(ui.current), W = wordsOf(t), tk = isTask(t) ? [] : linkedTasks(t.id);
+  requirePin("حذف " + W.the, `${t.ref} – ${t.title} (${isTask(t) ? "ستُحذف نهائياً مع كل أحداثها" : "سيُحذف نهائياً مع كل أحداثه"})${tk.length ? `. مهامه المرتبطة (${tk.length}) تبقى كمهام مستقلة.` : ""}`, "حذف نهائي", () => {
     db.topics = db.topics.filter(x => x.id !== t.id);
-    save(); showList(); toast("تم حذف الموضوع");
+    db.topics.forEach(x => { if (isTask(x) && x.topicId === t.id) x.topicId = ""; });
+    save(); showList(); toast("تم حذف " + W.the);
   });
 }
 
 /* ================= navigation ================= */
 function showList() {
-  ui.view = "list"; ui.current = null;
+  ui.view = "list"; ui.current = null; ui.backTo = null;
   $("#viewDetail").classList.add("hidden"); $("#viewList").classList.remove("hidden");
   if (location.hash) history.replaceState(null, "", location.pathname);
   renderList();
 }
-function showDetail(id) {
+function setTab(tab) {
+  ui.tab = tab;
+  try { localStorage.setItem(TAB_KEY, tab); } catch (e) { /* ignore */ }
+  $("#btnNew").textContent = WORDS[tabKind()].newBtn;
+}
+function showDetail(id, keepBack) {
+  if (!keepBack) ui.backTo = null;
   ui.view = "detail"; ui.current = id;
+  if (getTopic(id)) setTab(isTask(getTopic(id)) ? "tasks" : "topics");      // the list returns to this item's tab
   $("#viewList").classList.add("hidden"); $("#viewDetail").classList.remove("hidden");
   location.hash = "t=" + id;
   resetEventForm(); renderDetail(); window.scrollTo(0, 0);
@@ -1906,9 +2262,15 @@ window.addEventListener("hashchange", () => {
 
 $("#list").addEventListener("click", e => { const c = e.target.closest(".topic"); if (c) showDetail(c.dataset.id); });
 $("#stats").addEventListener("click", e => { const s = e.target.closest(".stat"); if (s) { $("#fStatus").value = s.dataset.k; renderList(); } });
-["fSearch", "fStatus", "fCategory", "fSort"].forEach(id => $("#" + id).addEventListener("input", renderList));
-$("#btnBack").onclick = showList;
-$("#btnNew").onclick = () => openTopicDialog();
+["fSearch", "fStatus", "fCategory", "fSort", "fLink"].forEach(id => $("#" + id).addEventListener("input", renderList));
+$("#tabs").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b || b.dataset.tab === ui.tab) return;
+  setTab(b.dataset.tab);
+  $("#fCategory").value = "";
+  renderList();
+});
+$("#btnBack").onclick = () => { const b = ui.backTo; ui.backTo = null; if (b && getTopic(b)) showDetail(b); else showList(); };
+$("#btnNew").onclick = () => tabKind() === "task" ? openTaskDialog() : openTopicDialog();
 
 /* ================= backup / restore ================= */
 const BACKUP_KEY = "topicTracker.lastBackup", FIRST_KEY = "topicTracker.firstUse", BACKUP_DAYS = 7;
@@ -1936,8 +2298,8 @@ $("#fileRestore").onchange = async e => {
   try {
     const d = JSON.parse(await file.text());
     if (!d || !Array.isArray(d.topics)) throw new Error("ملف غير صالح");
-    requirePin("استعادة نسخة احتياطية", `استعادة ${d.topics.length} موضوع من الملف «${file.name}». سيتم استبدال البيانات الحالية${window.Sync && Sync.connected ? " لدى جميع المشاركين في المجلد" : ""}.`, "استعادة", () => {
-      db = { seq: d.seq || d.topics.length, topics: migrateTopics(d.topics), settings: d.settings || db.settings || {}, tomb: db.tomb || { t: {}, e: {} }, dellog: db.dellog || [] };
+    requirePin("استعادة نسخة احتياطية", `استعادة ${d.topics.filter(x => !isTask(x)).length} موضوع و${d.topics.filter(isTask).length} مهمة من الملف «${file.name}». سيتم استبدال البيانات الحالية${window.Sync && Sync.connected ? " لدى جميع المشاركين في المجلد" : ""}.`, "استعادة", () => {
+      db = { seq: d.seq || d.topics.length, tseq: d.tseq || 0, topics: migrateTopics(d.topics), settings: d.settings || db.settings || {}, tomb: db.tomb || { t: {}, e: {} }, dellog: db.dellog || [] };
       save(); showList(); toast("تمت الاستعادة");
     });
   } catch (err) { alert("تعذرت الاستعادة: " + err.message); }
@@ -1985,12 +2347,15 @@ function addTitle(ws, text, cols) {
 async function exportExcel(topics) {
   if (typeof ExcelJS === "undefined") { alert("مكتبة Excel غير محملة (lib/exceljs.min.js)."); return; }
   topics = topics || filteredTopics();
-  if (!topics.length) { alert("لا توجد مواضيع ضمن التصفية الحالية."); return; }
+  const task = isTask(topics[0]) || (!topics.length && tabKind() === "task"), W = WORDS[task ? "task" : "topic"];
+  if (!topics.length) { alert(`لا توجد ${W.many} ضمن التصفية الحالية.`); return; }
   const single = topics.length === 1 && ui.view === "detail";
   const wb = new ExcelJS.Workbook();
-  wb.creator = "نظام متابعة المواضيع"; wb.created = new Date();
+  wb.creator = "نظام متابعة المواضيع والمهام"; wb.created = new Date();
 
   /* ---- sheet 1: summary ---- */
+  if (task) buildTaskSheet(wb, topics);
+  else {
   const s1 = wb.addWorksheet("ملخص المواضيع", { views: [{ rightToLeft: true, state: "frozen", ySplit: 3 }] });
   const h1 = ["المرجع", "الموضوع", "التصنيف", "الجهة", "المسؤول", "الأولوية", "الحالة", "تاريخ الفتح", "تاريخ الاستحقاق", "تاريخ الإقفال", "المدة (يوم)", "عدد الأحداث", "تاريخ آخر مستجد", "آخر مستجد", "ملخص الإقفال"];
   const w1 = [9, 34, 14, 16, 16, 10, 12, 13, 13, 13, 10, 10, 13, 50, 40];
@@ -2008,10 +2373,11 @@ async function exportExcel(topics) {
   });
   [8, 9, 10, 13].forEach(i => s1.getColumn(i).numFmt = "yyyy/mm/dd");
   s1.autoFilter = { from: { row: 3, column: 1 }, to: { row: 3, column: h1.length } };
+  }
 
   /* ---- sheet 2: timeline log ---- */
   const s2 = wb.addWorksheet("السجل الزمني", { views: [{ rightToLeft: true, state: "frozen", ySplit: 3 }] });
-  const h2 = ["المرجع", "الموضوع", "التاريخ", "التاريخ الهجري", "نوع الحدث", "أداة الحدث", "رقم الخطاب / المحضر / القرار", "ما تم", "المنفذ", "المستلم", "اليوم من الفتح", "الفاصل عن الحدث السابق (يوم)"];
+  const h2 = ["المرجع", task ? "المهمة" : "الموضوع", "التاريخ", "التاريخ الهجري", "نوع الحدث", "أداة الحدث", "رقم الخطاب / المحضر / القرار", "ما تم", "المنفذ", "المستلم", "اليوم من الفتح", "الفاصل عن الحدث السابق (يوم)"];
   addTitle(s2, "السجل الزمني للأحداث", h2.length);
   styleHeader(s2.addRow(h2));
   [9, 30, 13, 13, 11, 15, 18, 52, 18, 18, 12, 14].forEach((w, i) => s2.getColumn(i + 1).width = w);
@@ -2019,7 +2385,7 @@ async function exportExcel(topics) {
     const evs = sortedEvents(t);
     const band = ti % 2 ? "FFF6F8FB" : "FFFFFFFF";
     evs.forEach((e, i) => {
-      const r = s2.addRow([t.ref, t.title, dateObj(e.date), hijri(e.date), evTypeAr(e), e.tool && TOOLS[e.tool] ? TOOLS[e.tool].ar : "", e.docRef || "", e.text, e.by, e.to || "",
+      const r = s2.addRow([t.ref, t.title, dateObj(e.date), hijri(e.date), evTypeAr(e, t), e.tool && TOOLS[e.tool] ? TOOLS[e.tool].ar : "", e.docRef || "", e.text, e.by, e.to || "",
         daysBetween(t.openDate, e.date), i ? daysBetween(evs[i - 1].date, e.date) : null]);
       r.eachCell({ includeEmpty: true }, c => { c.border = XL.border; c.fill = XL.fill(band); c.alignment = { vertical: "top", wrapText: true, horizontal: "right" }; });
       r.getCell(5).font = { bold: true, color: { argb: XL.hex(evColor(e)) } };
@@ -2032,9 +2398,29 @@ async function exportExcel(topics) {
   buildGanttSheet(wb, topics);
 
   const buf = await wb.xlsx.writeBuffer();
-  const name = single ? `Topic-${topics[0].ref}-Timeline-${todayISO()}.xlsx` : `Topics-Timeline-${todayISO()}.xlsx`;
+  const name = single ? `${task ? "Task" : "Topic"}-${topics[0].ref}-Timeline-${todayISO()}.xlsx` : `${task ? "Tasks" : "Topics"}-Timeline-${todayISO()}.xlsx`;
   download(new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), name);
   toast("تم تصدير ملف Excel");
+}
+
+function buildTaskSheet(wb, tasks) {
+  const ws = wb.addWorksheet("ملخص المهام", { views: [{ rightToLeft: true, state: "frozen", ySplit: 3 }] });
+  const hd = ["المرجع", "المهمة", "الموضوع المرتبط", "المكلَّف", "الأولوية", "الحالة", "تاريخ البدء", "تاريخ الاستحقاق", "تاريخ الإنجاز", "المدة (يوم)", "نسبة الإنجاز", "الخطوات المنجزة", "الخطوات المتبقية", "آخر مستجد", "ملخص الإنجاز"];
+  addTitle(ws, "ملخص المهام", hd.length);
+  styleHeader(ws.addRow(hd));
+  [9, 34, 30, 16, 10, 12, 13, 13, 13, 10, 11, 12, 34, 44, 36].forEach((w, i) => ws.getColumn(i + 1).width = w);
+  tasks.forEach(t => {
+    const tp = getTopic(t.topicId), le = lastEvent(t), c = t.checklist || [];
+    const r = ws.addRow([t.ref, t.title, tp ? `${tp.ref} – ${tp.title}` : "مهمة مستقلة", t.owner, PRIORITY[t.priority],
+      stAr(t) + (isOverdue(t) ? " (متأخرة)" : ""), dateObj(t.openDate), t.dueDate ? dateObj(t.dueDate) : null, t.closeDate ? dateObj(t.closeDate) : null,
+      ageDays(t), progressOf(t) / 100, c.length ? `${c.filter(x => x.done).length} من ${c.length}` : "—",
+      c.filter(x => !x.done).map(x => "• " + x.text).join("\n"), le && le.type !== "create" ? le.text : "", t.closeNote]);
+    r.eachCell({ includeEmpty: true }, x => { x.border = XL.border; x.alignment = { vertical: "top", wrapText: true, horizontal: "right" }; });
+    r.getCell(6).fill = XL.fill(isOverdue(t) ? "FFFEE2E2" : STATUS[t.status].xl);
+  });
+  [7, 8, 9].forEach(i => ws.getColumn(i).numFmt = "yyyy/mm/dd");
+  ws.getColumn(11).numFmt = "0%";
+  ws.autoFilter = { from: { row: 3, column: 1 }, to: { row: 3, column: hd.length } };
 }
 
 function buildGanttSheet(wb, topics) {
@@ -2069,11 +2455,13 @@ function buildGanttSheet(wb, topics) {
   ws.getCell(1, 1).font = { bold: true, size: 14, color: { argb: XL.brand } };
   ws.getCell(1, 1).alignment = { horizontal: "right" };
   ws.mergeCells(2, 1, 2, Math.max(lastCol, 8));
-  ws.getCell(2, 1).value = "● حدث مسجل (مرر المؤشر على الخلية لعرض التفاصيل)   ✔ إقفال   الشريط الملون = فترة بقاء الموضوع مفتوحاً";
+  const task = isTask(topics[0]);
+  ws.getCell(2, 1).value = task ? "● حدث مسجل (مرر المؤشر على الخلية لعرض التفاصيل)   ✔ إنجاز   الشريط الملون = فترة تنفيذ المهمة"
+    : "● حدث مسجل (مرر المؤشر على الخلية لعرض التفاصيل)   ✔ إقفال   الشريط الملون = فترة بقاء الموضوع مفتوحاً";
   ws.getCell(2, 1).font = { size: 10, color: { argb: "FF667085" } };
 
   const today = bucketStart(todayISO());
-  const head = ["المرجع", "الموضوع", "الحالة", "المدة (يوم)", ...buckets.map(b => {
+  const head = ["المرجع", task ? "المهمة" : "الموضوع", "الحالة", "المدة (يوم)", ...buckets.map(b => {
     const d = new Date(b);
     return unit === "month" ? `${d.getUTCFullYear()}/${pad(d.getUTCMonth() + 1)}` : `${pad(d.getUTCDate())}/${pad(d.getUTCMonth() + 1)}`;
   })];
@@ -2090,7 +2478,7 @@ function buildGanttSheet(wb, topics) {
   for (let i = 0; i < buckets.length; i++) ws.getColumn(FIX + 1 + i).width = unit === "day" ? 3.6 : 4.2;
 
   topics.forEach(t => {
-    const r = ws.addRow([t.ref, t.title, STATUS[t.status].ar, ageDays(t)]);
+    const r = ws.addRow([t.ref, t.title, stAr(t), ageDays(t)]);
     r.height = 20;
     for (let c = 1; c <= lastCol; c++) r.getCell(c).border = XL.border;
     [1, 2, 3, 4].forEach(c => r.getCell(c).alignment = { vertical: "middle", horizontal: "right" });
@@ -2109,7 +2497,7 @@ function buildGanttSheet(wb, topics) {
       c.value = closing ? "✔" : (evs.length > 1 ? String(evs.length) : "●");
       c.font = { bold: true, color: { argb: closing ? "FF15803D" : XL.hex(evColor(last)) } };
       c.alignment = { horizontal: "center", vertical: "middle" };
-      c.note = evs.map(e => `${fmt(e.date)} – ${evLabel(e)}${e.by ? " – المنفذ: " + e.by : ""}${e.to ? " – المستلم: " + e.to : ""}\n${e.text}`).join("\n\n");
+      c.note = evs.map(e => `${fmt(e.date)} – ${evLabel(e, t)}${e.by ? " – المنفذ: " + e.by : ""}${e.to ? " – المستلم: " + e.to : ""}\n${e.text}`).join("\n\n");
     });
   });
 }
@@ -2125,7 +2513,7 @@ function loadDemo() {
     else if (evs.length) t.status = "progress";
     return t;
   };
-  mk({ title: "استكمال متطلبات ترخيص منشأة طبية تستخدم مصادر مشعة", category: "التراخيص والتصاريح", party: "جهة طبية طالبة للترخيص", owner: "أحمد العتيبي", priority: "high", openDate: d(-40), dueDate: d(-5),
+  const lic = mk({ title: "استكمال متطلبات ترخيص منشأة طبية تستخدم مصادر مشعة", category: "التراخيص والتصاريح", party: "جهة طبية طالبة للترخيص", owner: "أحمد العتيبي", priority: "high", openDate: d(-40), dueDate: d(-5),
        description: "طلب ترخيص جديد لاستخدام مصادر مشعة في العلاج الإشعاعي، ويتطلب استيفاء متطلبات الدروع والتقييم الإشعاعي قبل إصدار الترخيص.",
        nextSteps: "استلام تقرير قياس مستويات الإشعاع بعد تعديل الدروع\nمراجعة التقرير من إدارة الوقاية من الإشعاع\nعرض التوصية على لجنة التراخيص",
        risks: "تأخر تشغيل الخدمة العلاجية لدى الجهة\nانتهاء صلاحية التصريح المؤقت قبل صدور الترخيص",
@@ -2134,10 +2522,10 @@ function loadDemo() {
       [-26, "inspection", "زيارة ميدانية للتحقق من غرفة العلاج وأنظمة الدروع؛ رُصدت 3 ملاحظات", "فريق التفتيش"],
       [-15, "meeting", "اجتماع مع الجهة لمناقشة خطة معالجة الملاحظات وجدولها الزمني", "إدارة التراخيص", "", "جهة طبية طالبة للترخيص", "محضر 12/1448"],
       [-6, "followup", "متابعة تنفيذ تعديلات الدروع – بانتظار تقرير القياس من الجهة", "أحمد العتيبي", "phone", "مسؤول الوقاية الإشعاعية بالجهة"]]);
-  mk({ title: "معالجة ملاحظات التفتيش الدوري على منشأة صناعية", category: "التفتيش والرقابة", party: "منشأة صناعية مرخَّص لها", owner: "سارة القحطاني", priority: "medium", openDate: d(-60), dueDate: d(-10) },
+  const insp = mk({ title: "معالجة ملاحظات التفتيش الدوري على منشأة صناعية", category: "التفتيش والرقابة", party: "منشأة صناعية مرخَّص لها", owner: "سارة القحطاني", priority: "medium", openDate: d(-60), dueDate: d(-10) },
      [[-57, "inspection", "تفتيش دوري ورصد 5 ملاحظات على حفظ المصادر وسجلات الجرعات"], [-50, "letter", "إبلاغ المنشأة بالملاحظات ومهلة المعالجة", "سارة القحطاني", "", "منشأة صناعية مرخَّص لها"],
       [-33, "update", "استلام شواهد معالجة 4 ملاحظات", "", "email"], [-20, "inspection", "زيارة تحقق ميدانية من المعالجة"]], [-12, "التحقق من معالجة جميع الملاحظات وإغلاقها"]);
-  mk({ title: "تحديث لائحة الوقاية من الإشعاع", category: "الأنظمة واللوائح", party: "الإدارة القانونية", owner: "خالد الشهري", priority: "high", openDate: d(-50), dueDate: d(6),
+  const reg = mk({ title: "تحديث لائحة الوقاية من الإشعاع", category: "الأنظمة واللوائح", party: "الإدارة القانونية", owner: "خالد الشهري", priority: "high", openDate: d(-50), dueDate: d(6),
        nextSteps: "دراسة مرئيات الجهات ذات العلاقة\nإعداد المسودة النهائية ورفعها للاعتماد" },
      [[-45, "meeting", "ورشة عمل داخلية لمراجعة المسودة الأولى"], [-30, "action", "طرح المسودة لأخذ مرئيات الجهات ذات العلاقة"], [-4, "update", "استلام 12 مرئية من الجهات", "", "email"]]);
   const hold = mk({ title: "تنفيذ تمرين الاستجابة لحادث إشعاعي", category: "التأهب والاستجابة للطوارئ", party: "الجهات المشاركة في الخطة الوطنية", owner: "فهد الدوسري", priority: "medium", openDate: d(-52), dueDate: d(9),
@@ -2147,6 +2535,33 @@ function loadDemo() {
   mk({ title: "إعداد التقرير السنوي للضمانات", category: "الضمانات", party: "إدارة الضمانات", owner: "نورة الحربي", priority: "low", openDate: d(-8), dueDate: d(35) }, []);
   mk({ title: "تحديث السجل الوطني للمصادر المشعة", category: "الوقاية من الإشعاع", party: "إدارة الوقاية من الإشعاع", owner: "سارة القحطاني", priority: "low", openDate: d(-88), dueDate: d(-41) },
      [[-74, "action", "حصر المصادر لدى الجهات المرخَّص لها ومطابقتها مع السجل"]], [-44, "اعتماد السجل المحدّث ونشره داخلياً"]);
+
+  // tasks: linked to topics and standalone
+  const tk = (data, opt = {}) => {
+    const t = createTask({ ...data, openDate: d(data.openDate), dueDate: data.dueDate === undefined ? "" : d(data.dueDate) });
+    (opt.done || []).forEach(i => { t.checklist[i].done = true; t.checklist[i].doneAt = d(opt.doneAt || -2); });
+    (opt.evs || []).forEach(([o, type, text, by, tool]) => addEvent(t, { date: d(o), type, text, by: by || "", tool: tool || "" }));
+    if (opt.close) { t.status = "closed"; t.closeDate = d(opt.close[0]); t.closeNote = opt.close[1]; addEvent(t, { date: t.closeDate, type: "close", text: opt.close[1] }); }
+    return t;
+  };
+  tk({ title: "مراجعة تقرير قياس مستويات الإشعاع بعد تعديل الدروع", topicId: lic.id, owner: "ريم الزهراني", priority: "high", status: "progress", openDate: -6, dueDate: 4,
+       checklist: ["استلام التقرير من الجهة", "مطابقة القياسات مع حدود الجرعات المعتمدة", "إعداد مذكرة التوصية للجنة التراخيص"] },
+     { done: [0], doneAt: -3, evs: [[-3, "update", "استلام تقرير القياس من الجهة عبر البريد", "ريم الزهراني", "email"]] });
+  tk({ title: "إعداد خطاب تمديد التصريح المؤقت", topicId: lic.id, owner: "أحمد العتيبي", priority: "high", status: "progress", openDate: -9, dueDate: -2, progress: 60 },
+     { evs: [[-5, "action", "إعداد مسودة الخطاب ورفعها للمراجعة القانونية", "أحمد العتيبي", "letter"]] });
+  tk({ title: "تصنيف مرئيات الجهات وإعداد جدول الرد", topicId: reg.id, owner: "خالد الشهري", priority: "medium", status: "progress", openDate: -4, dueDate: 10,
+       checklist: ["حصر المرئيات الواردة", "تصنيفها حسب مواد اللائحة", "اقتراح الرد على كل مرئية", "مراجعة الجدول مع الإدارة القانونية"] },
+     { done: [0, 1], doneAt: -1 });
+  const conf = tk({ title: "تأكيد مشاركة الجهات في التمرين", topicId: hold.id, owner: "فهد الدوسري", priority: "medium", status: "hold", openDate: -20, dueDate: 5, progress: 30 },
+     { evs: [[-12, "followup", "مخاطبة الجهات المشاركة لتأكيد الموعد البديل", "فهد الدوسري", "email"]] });
+  conf.status = "hold";
+  tk({ title: "أرشفة شواهد معالجة ملاحظات التفتيش", topicId: insp.id, owner: "سارة القحطاني", priority: "low", openDate: -14, dueDate: -8 },
+     { close: [-11, "أُرشفت الشواهد في نظام الوثائق"] });
+  tk({ title: "تحديث دليل إجراءات التفتيش الداخلي", owner: "سارة القحطاني", priority: "medium", openDate: -2, dueDate: 25,
+       checklist: ["مراجعة الدليل الحالي", "جمع ملاحظات المفتشين", "إعداد النسخة المحدّثة", "اعتماد الدليل"] });
+  tk({ title: "تدريب المفتشين الجدد على نظام التفتيش الإلكتروني", owner: "نورة الحربي", priority: "medium", openDate: -30, dueDate: -4,
+       checklist: ["إعداد المادة التدريبية", "تنفيذ الورشة", "تقييم المتدربين"] },
+     { done: [0, 1, 2], doneAt: -8, close: [-6, "نُفّذ التدريب لـ 8 مفتشين واعتُمدت نتائج التقييم"] });
   migrateTopics(db.topics);
   save(); renderList(); toast("تم تحميل بيانات تجريبية");
 }
@@ -2219,13 +2634,21 @@ function dur(n) {
   if (n <= 10) return `${n} أيام`;
   return `${n} يوماً`;
 }
-// "N مواضيع" with the right noun form
+// "N مواضيع" / "N مهام" with the right noun form
 function topicsN(n) {
   if (n === 1) return "موضوع واحد";
   if (n === 2) return "موضوعان";
   if (n <= 10) return `${n} مواضيع`;
   return `${n} موضوعاً`;
 }
+function tasksN(n) {
+  if (n === 1) return "مهمة واحدة";
+  if (n === 2) return "مهمتان";
+  if (n <= 10) return `${n} مهام`;
+  return `${n} مهمة`;
+}
+const itemsN = (n, kind) => kind === "task" ? tasksN(n) : topicsN(n);
+const kindOf = items => items.length && isTask(items[0]) ? "task" : "topic";
 
 /* ---------------- data helpers ---------------- */
 const lateDays = t => {
@@ -2255,6 +2678,7 @@ function stats(topics) {
 
 /* auto-written headline sentence for one topic; <em> marks the alarming part */
 function topicHeadline(t) {
+  if (isTask(t)) return taskHeadline(t);
   const le = lastEvent(t), title = esc(t.title);
   const last = le && le.type !== "create" ? esc(clip(le.text, 80)) : "";
   if (t.status === "closed") {
@@ -2272,8 +2696,29 @@ function topicHeadline(t) {
   return `«${title}» ${STATUS[t.status].ar}${due}؛ آخر إجراء: ${last}`;
 }
 
-/* headline for a set of topics */
+function taskHeadline(t) {
+  const le = lastEvent(t), title = esc(t.title), p = progressOf(t);
+  const last = le && le.type !== "create" ? `؛ آخر إجراء: ${esc(clip(le.text, 70))}` : "";
+  if (t.status === "closed") {
+    let s = `أُنجزت مهمة «${title}» بعد ${dur(ageDays(t))} من بدئها`;
+    if (t.dueDate) {
+      const d = daysBetween(t.dueDate, t.closeDate);
+      s += d <= 0 ? `، قبل الاستحقاق بـ ${dur(-d)}` : `، <em>متجاوزةً الاستحقاق بـ ${dur(d)}</em>`;
+    }
+    return s + (t.closeNote ? `؛ ${esc(clip(t.closeNote, 90))}` : "");
+  }
+  if (!realEvents(t).length && !p) return `«${title}» <em>لم يُسجَّل عليها أي إنجاز</em> منذ بدئها قبل ${dur(ageDays(t))}`;
+  if (isOverdue(t)) return `«${title}» <em>متأخرة ${dur(lateDays(t))} عن الاستحقاق</em> ونسبة إنجازها ${p}%${last}`;
+  if (t.status === "hold") return `«${title}» <em>معلّقة</em> ونسبة إنجازها ${p}%${last}`;
+  const due = t.dueDate ? `، ومتبقٍ ${dur(daysBetween(todayISO(), t.dueDate))} على الاستحقاق` : "";
+  return `«${title}» ${stAr(t)} بنسبة إنجاز ${p}%${due}${last}`;
+}
+
+const avgProgress = items => items.length ? Math.round(items.reduce((a, t) => a + progressOf(t), 0) / items.length) : 0;
+
+/* headline for a set of topics or tasks */
 function summaryHeadline(topics) {
+  if (kindOf(topics) === "task") return tasksHeadline(topics);
   const s = stats(topics);
   if (!s.active) return `أُقفلت جميع المواضيع (${topicsN(s.total)})${s.avgClose !== null ? ` بمتوسط ${dur(s.avgClose)} للموضوع` : ""}`;
   let h = s.active === s.total ? `جميع المواضيع (${topicsN(s.total)}) لا تزال مفتوحة` : `${topicsN(s.active)} من أصل ${s.total} لا تزال مفتوحة`;
@@ -2287,8 +2732,24 @@ function summaryHeadline(topics) {
   return h + "؛ " + parts.join("، ");
 }
 
+function tasksHeadline(tasks) {
+  const s = stats(tasks);
+  if (!s.active) return `أُنجزت جميع المهام (${tasksN(s.total)})${s.avgClose !== null ? ` بمتوسط ${dur(s.avgClose)} للمهمة` : ""}`;
+  let h = s.active === s.total ? `جميع المهام (${tasksN(s.total)}) لم تُنجز بعد` : `${tasksN(s.active)} من أصل ${s.total} لم تُنجز بعد`;
+  h += ` بمتوسط إنجاز ${avgProgress(tasks.filter(t => t.status !== "closed"))}%`;
+  const parts = [];
+  if (s.overdue.length === 1) parts.push(`<em>مهمة واحدة تجاوزت استحقاقها</em> («${esc(clip(s.overdue[0].title, 40))}» بـ ${dur(lateDays(s.overdue[0]))})`);
+  else if (s.overdue.length) parts.push(`<em>${tasksN(s.overdue.length)} تجاوزت استحقاقها</em>`);
+  if (s.hold === 1) parts.push("ومهمة واحدة معلّقة");
+  else if (s.hold) parts.push(`و${tasksN(s.hold)} معلّقة`);
+  if (!parts.length && s.dueSoon.length) parts.push(`و${tasksN(s.dueSoon.length)} تستحق خلال أسبوع`);
+  if (!parts.length) parts.push("ولا يوجد أي تأخير عن الاستحقاق");
+  return h + "؛ " + parts.join("، ");
+}
+
 /* ranked key points for the period */
 function keyPoints(topics, max = 5) {
+  if (kindOf(topics) === "task") return taskPoints(topics, max);
   const s = stats(topics), out = [];
   const lastTxt = t => { const le = lastEvent(t); return le && le.type !== "create" ? clip(le.text, 70) : "لا إجراءات مسجلة"; };
   s.overdue.sort((a, b) => lateDays(b) - lateDays(a)).forEach(t =>
@@ -2306,6 +2767,44 @@ function keyPoints(topics, max = 5) {
   }
   return out.slice(0, max);
 }
+
+function taskPoints(tasks, max) {
+  const s = stats(tasks), out = [];
+  s.overdue.sort((a, b) => lateDays(b) - lateDays(a)).forEach(t =>
+    out.push({ tone: "bad", title: t.title, text: `متأخرة ${dur(lateDays(t))} عن الاستحقاق${t.owner ? " (" + t.owner + ")" : ""}؛ الإنجاز ${progressOf(t)}%.` }));
+  tasks.filter(t => t.status === "hold").forEach(t =>
+    out.push({ tone: "warn", title: t.title, text: `معلّقة؛ الإنجاز ${progressOf(t)}%${t.dueDate && !isOverdue(t) ? `، والاستحقاق بعد ${dur(daysBetween(todayISO(), t.dueDate))}` : ""}.` }));
+  s.dueSoon.filter(t => t.status !== "hold").forEach(t =>
+    out.push({ tone: "warn", title: t.title, text: `تستحق خلال ${dur(daysBetween(todayISO(), t.dueDate))}؛ الإنجاز ${progressOf(t)}%.` }));
+  s.stale.filter(t => !isOverdue(t) && t.status !== "hold").forEach(t =>
+    out.push({ tone: "warn", title: t.title, text: `لا تحديث منذ ${dur(sinceLast(t))}؛ الإنجاز ${progressOf(t)}%.` }));
+  if (s.closed) {
+    const ok = s.closedOnTime, n = s.closed;
+    const tail = n === 1 ? (ok ? "في موعدها" : "بعد موعد استحقاقها") : ok === n ? (n === 2 ? "كلتاهما في الموعد" : "جميعها في موعدها") : `${ok} منها في موعدها`;
+    out.push({ tone: "good", title: "", text: `أُنجزت ${tasksN(n)} بمتوسط ${dur(s.avgClose)}، ${tail}.` });
+  }
+  return out.slice(0, max);
+}
+
+/* ---------------- task blocks shared by the templates ---------------- */
+const pbar = p => `<span class="x-pb"><i style="width:${p}%"></i></span><b class="x-pv">${p}%</b>`;
+// the tasks of a topic, as a table (cls = template table class)
+function linkedTasksTable(t, cls, cont) {
+  const tk = linkedTasks(t.id);
+  if (!tk.length) return null;
+  return h(`<table class="${cls} x-tbl" data-split data-cont="${esc(cont)}"><thead class="split-head"><tr><th style="width:24px">م</th><th style="width:50px">المرجع</th><th>المهمة</th>
+    <th style="width:110px">المكلَّف</th><th style="width:78px">الاستحقاق</th><th style="width:76px">الحالة</th><th style="width:118px">الإنجاز</th></tr></thead>
+    <tbody class="split-body">${tk.map((x, i) => `<tr><td class="num">${i + 1}</td><td class="num">${esc(x.ref)}</td><td>${esc(x.title)}</td><td>${esc(x.owner) || "—"}</td>
+      <td class="num ${isOverdue(x) ? "red" : ""}">${fmtH(x.dueDate)}</td><td>${stAr(x)}${isOverdue(x) ? ` <span class="red">(متأخرة)</span>` : ""}</td><td class="pcell">${pbar(progressOf(x))}</td></tr>`).join("")}</tbody></table>`);
+}
+// the sub-steps of a task
+function checklistTable(t, cls, cont) {
+  const c = t.checklist || [];
+  if (!c.length) return null;
+  return h(`<table class="${cls} x-tbl" data-split data-cont="${esc(cont)}"><thead class="split-head"><tr><th style="width:24px">م</th><th>الخطوة</th><th style="width:90px">الحالة</th><th style="width:90px">تاريخ الإنجاز</th></tr></thead>
+    <tbody class="split-body">${c.map((x, i) => `<tr><td class="num">${i + 1}</td><td>${esc(x.text)}</td><td class="${x.done ? "x-done" : "x-left"}">${x.done ? "✓ منجزة" : "لم تُنجز"}</td><td class="num">${x.done ? fmtH(x.doneAt) : "—"}</td></tr>`).join("")}</tbody></table>`);
+}
+const taskTopicName = t => { const tp = getTopic(t.topicId); return tp ? `${esc(tp.ref)} – ${esc(tp.title)}` : "مهمة مستقلة"; };
 
 const decisionsOf = topics => topics.filter(t => t.status !== "closed" && (t.decision || "").trim()).map(t => ({ t, text: t.decision.trim() }));
 
@@ -2481,7 +2980,7 @@ class Pager {
    Settings
    ===================================================================== */
 const DEFAULT_SETTINGS = {
-  org: "هيئة الرقابة النووية والإشعاعية", dept: "", headTitle: "تقرير متابعة", calendar: "both", reportTitle: "تقرير متابعة المواضيع", preparedBy: "", period: "",
+  org: "هيئة الرقابة النووية والإشعاعية", dept: "", headTitle: "تقرير متابعة", calendar: "both", reportTitle: "تقرير متابعة المواضيع", taskReportTitle: "تقرير متابعة المهام", preparedBy: "", period: "",
   classification: "داخلي", footer: "", logo: "", docNo: "",
   sigPrep: "", sigReview: "", sigApprove: "",
   customColors: false, primary: "#066d39", accent: "#cda053",
@@ -2513,10 +3012,15 @@ function loadOpts() {
 function openReportDialog(topics) {
   RP.single = !!topics;
   RP.topics = topics || filteredTopics();
-  if (!RP.topics.length) { alert("لا توجد مواضيع ضمن التصفية الحالية."); return; }
+  RP.kind = RP.topics.length ? kindOf(RP.topics) : tabKind();
+  const W = WORDS[RP.kind];
+  if (!RP.topics.length) { alert(`لا توجد ${W.many} ضمن التصفية الحالية.`); return; }
   const o = loadOpts(), f = $("#reportForm");
-  $("#reportFormTitle").textContent = RP.single ? `تقرير PDF للموضوع ${RP.topics[0].ref}` : "إعداد تقرير PDF";
-  $("#reportScope").textContent = RP.single ? RP.topics[0].title : `النطاق: ${scopeLabel()} (${topicsN(RP.topics.length)})`;
+  $("#reportFormTitle").textContent = RP.single ? `تقرير PDF ${RP.kind === "task" ? "للمهمة" : "للموضوع"} ${RP.topics[0].ref}` : `إعداد تقرير PDF – ${W.many}`;
+  $("#reportScope").textContent = RP.single ? RP.topics[0].title : `النطاق: ${scopeLabel()} (${itemsN(RP.topics.length, RP.kind)})`;
+  $("#optSummaryTx").innerHTML = `الملخص التنفيذي<small>المؤشرات والمخطط الزمني لكل ${W.many} وأبرز المستجدات</small>`;
+  $("#optDetailsTx").innerHTML = RP.kind === "task" ? `بيان تفصيلي لكل مهمة<small>صفحة لكل مهمة: بياناتها ونسبة إنجازها وخطواتها الفرعية وسجل إجراءاتها</small>`
+    : `بيان تفصيلي لكل موضوع<small>صفحة لكل موضوع: بياناته ومساره الزمني وسجل إجراءاته ومهامه</small>`;
   $("#tplList").innerHTML = Object.values(TPL).map(t => `<label class="tpl-card">
       <input type="radio" name="tpl" value="${t.key}" ${t.key === o.tpl ? "checked" : ""}>
       <span class="tpl-sw">${t.swatch}</span><span class="tpl-tx"><b>${t.name}</b><small>${t.desc}</small></span></label>`).join("");
@@ -2552,12 +3056,13 @@ async function showPreview() {
 }
 
 function buildReport() {
-  const S = rs(), tpl = TPL[RP.opts.tpl], topics = RP.topics, single = RP.single;
+  const S = rs(), tpl = TPL[RP.opts.tpl], topics = RP.topics, single = RP.single, kind = kindOf(topics);
+  const reportTitle = kind === "task" ? S.taskReportTitle || DEFAULT_SETTINGS.taskReportTitle : S.reportTitle;
   const ctx = {
-    S, single, opts: RP.opts, topics,
+    S, single, opts: RP.opts, topics, kind, W: WORDS[kind], reportTitle,
     logo: logoSrc(S),
     logoWide: !S.logo && window.BRAND ? BRAND.wide : "",
-    title: single ? `بيان متابعة موضوع ${topics[0].ref}` : S.reportTitle,
+    title: single ? `بيان متابعة ${kind === "task" ? "مهمة" : "موضوع"} ${topics[0].ref}` : reportTitle,
     period: S.period || `حتى ${fmtLong(todayISO())}`,
   };
   RP.ctx = ctx;
@@ -2605,7 +3110,8 @@ function closePreview() {
 
 function reportFileName() {
   // Latin file names: some browsers drop non-Latin download names (file saved as "download" without extension)
-  return RP.single ? `Topic-${RP.topics[0].ref}-Report-${todayISO()}` : `Topics-Report-${todayISO()}`;
+  const k = RP.kind === "task" ? "Task" : "Topic";
+  return RP.single ? `${k}-${RP.topics[0].ref}-Report-${todayISO()}` : `${k}s-Report-${todayISO()}`;
 }
 
 /* vector PDF through the browser's print dialog ("Save as PDF") */
@@ -2629,7 +3135,7 @@ async function downloadImagePdf() {
       if (i) pdf.addPage("a4", "landscape");
       pdf.addImage(url, "JPEG", 0, 0, 297, 210, undefined, "FAST");
     }
-    pdf.setProperties({ title: RP.ctx.title, subject: RP.ctx.title, author: S.preparedBy || S.org || "", creator: "نظام متابعة المواضيع" });
+    pdf.setProperties({ title: RP.ctx.title, subject: RP.ctx.title, author: S.preparedBy || S.org || "", creator: "نظام متابعة المواضيع والمهام" });
     download(pdf.output("blob"), reportFileName() + ".pdf");
     setBusy(false, "تم تنزيل ملف PDF ✓");
   } catch (e) {
@@ -2648,7 +3154,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && $("#rpOver
 /* =====================================================================
    Branding settings dialog
    ===================================================================== */
-const SETTING_KEYS = ["org", "dept", "headTitle", "calendar", "reportTitle", "period", "preparedBy", "classification", "footer", "docNo", "sigPrep", "sigReview", "sigApprove", "primary", "accent"];
+const SETTING_KEYS = ["org", "dept", "headTitle", "calendar", "reportTitle", "taskReportTitle", "period", "preparedBy", "classification", "footer", "docNo", "sigPrep", "sigReview", "sigApprove", "primary", "accent"];
 let pendingLogo = "";
 
 function openSettingsDialog() {
@@ -2732,6 +3238,7 @@ $("#settingsForm").addEventListener("submit", ev => {
   const f = ev.target;
   db.settings = Object.fromEntries(SETTING_KEYS.map(k => [k, f[k].value.trim()]));
   if (!db.settings.reportTitle) db.settings.reportTitle = DEFAULT_SETTINGS.reportTitle;
+  if (!db.settings.taskReportTitle) db.settings.taskReportTitle = DEFAULT_SETTINGS.taskReportTitle;
   db.settings.customColors = f.customColors.checked;
   db.settings.logo = pendingLogo;
   save();
@@ -2777,7 +3284,20 @@ $("#btnReportSettings").onclick = openSettingsDialog;
   }
 
   const sec = (i, text, legend) => h(`<h2 class="f-h2" data-keep="1">${ORD[i]}: ${text}${legend ? `<small>${legend}</small>` : ""}</h2>`);
-  const stIcon = t => `<span class="st"><i style="background:${STC[t.status]}"></i>${STATUS[t.status].ar}</span>`;
+  const stIcon = t => `<span class="st"><i style="background:${STC[t.status]}"></i>${stAr(t)}</span>`;
+
+  function taskNarrative(s, tasks) {
+    let p = `بلغ عدد المهام المشمولة بهذا التقرير <b>${tasksN(s.total)}</b>`;
+    p += s.closed ? `، أُنجز منها <b>${s.closed}</b>` : "، لم يُنجز أي منها بعد";
+    if (s.active) p += ` ولا يزال <b>${s.active}</b> قيد التنفيذ${s.hold ? `، منها <b>${s.hold}</b> معلّقة` : ""} بمتوسط نسبة إنجاز <b>${avgProgress(tasks.filter(t => t.status !== "closed"))}%</b>`;
+    p += ".";
+    if (s.overdue.length === 1) p += ` وتجاوزت مهمة <b>«${esc(s.overdue[0].title)}»</b> تاريخ استحقاقها بـ <b class="red">${dur(lateDays(s.overdue[0]))}</b>.`;
+    else if (s.overdue.length) p += ` وتجاوزت <b class="red">${tasksN(s.overdue.length)}</b> تواريخ استحقاقها، أكثرها تأخراً «${esc(s.overdue.sort((a, b) => lateDays(b) - lateDays(a))[0].title)}» بـ ${dur(lateDays(s.overdue[0]))}.`;
+    else if (s.active) p += " ولا توجد أي مهمة متأخرة عن تاريخ استحقاقها.";
+    if (s.avgClose !== null) p += ` وبلغ متوسط مدة إنجاز المهام المنجزة <b>${dur(s.avgClose)}</b>.`;
+    if (s.stale.length) p += ` ويُلاحظ عدم تسجيل أي تحديث على ${tasksN(s.stale.length)} منذ أكثر من أسبوعين.`;
+    return p;
+  }
 
   /* ---------- summary ---------- */
   function summary(ctx, topics) {
@@ -2785,10 +3305,12 @@ $("#btnReportSettings").onclick = openSettingsDialog;
     let n = 0;
     const out = [];
     // the letterhead already carries the heading ("تقرير متابعة"); only show a big title when it is empty
-    if (!ctx.S.headTitle) out.push(h(`<div class="f-ttl"><h1>${esc(ctx.S.reportTitle)}</h1></div>`));
+    if (!ctx.S.headTitle) out.push(h(`<div class="f-ttl"><h1>${esc(ctx.reportTitle)}</h1></div>`));
+    const task = ctx.kind === "task", W = ctx.W, K = k => stLabel(k, ctx.kind);
 
     // narrative
-    let p = `بلغ عدد المواضيع المشمولة بهذا التقرير <b>${topicsN(s.total)}</b>`;
+    let p = task ? taskNarrative(s, topics) : `بلغ عدد المواضيع المشمولة بهذا التقرير <b>${topicsN(s.total)}</b>`;
+    if (!task) {
     p += s.closed ? `، أُقفل منها <b>${s.closed}</b>` : "، لم يُقفل أي منها بعد";
     if (s.active) p += ` ولا يزال <b>${s.active}</b> قيد المتابعة${s.hold ? `، منها <b>${s.hold}</b> معلّق` : ""}`;
     p += ".";
@@ -2797,12 +3319,13 @@ $("#btnReportSettings").onclick = openSettingsDialog;
     else if (s.active) p += " ولا يوجد أي موضوع متأخر عن تاريخ استحقاقه.";
     if (s.avgClose !== null) p += ` وبلغ متوسط مدة إقفال المواضيع المنجزة <b>${dur(s.avgClose)}</b>.`;
     if (s.stale.length) p += ` ويُلاحظ عدم تسجيل أي إجراء على ${topicsN(s.stale.length)} منذ أكثر من أسبوعين.`;
+    }
     out.push(sec(n++, "الملخص التنفيذي"));
     onNewPage(out[0], { kind: "summary" });
     out.push(h(`<p class="f-para">${p}</p>`));
     out.push(h(`<div class="f-stats">
-      <div><b>${s.total}</b><span>إجمالي المواضيع</span></div><div><b>${s.open}</b><span>مفتوح</span></div><div><b>${s.progress}</b><span>قيد الإجراء</span></div>
-      <div><b>${s.hold}</b><span>معلّق</span></div><div><b class="red">${s.overdue.length}</b><span>متأخر عن الاستحقاق</span></div><div><b>${s.closed}</b><span>مقفل</span></div></div>`));
+      <div><b>${s.total}</b><span>إجمالي ${W.many}</span></div><div><b>${s.open}</b><span>${K("open")}</span></div><div><b>${s.progress}</b><span>${K("progress")}</span></div>
+      <div><b>${s.hold}</b><span>${K("hold")}</span></div><div><b class="red">${s.overdue.length}</b><span>متأخر عن الاستحقاق</span></div><div><b>${s.closed}</b><span>${K("closed")}</span></div></div>`));
 
     // table + month Gantt
     const maxD = [today, ...topics.map(t => endDate(t)), ...topics.map(t => t.dueDate)].filter(Boolean).sort().pop();
@@ -2818,12 +3341,12 @@ $("#btnReportSettings").onclick = openSettingsDialog;
       if (T >= b.s && T < b.e) x += `<span class="today" style="right:${at(T)}%"></span>`;
       return `<td class="c">${x}</td>`;
     }).join("");
-    out.push(sec(n++, "بيان المواضيع وجدولها الزمني", "◆ إجراء مسجّل &nbsp; ┆ تاريخ الاستحقاق &nbsp; │ تاريخ التقرير"));
-    out.push(h(`<table class="f-tbl gm" data-split data-cont="بيان المواضيع وجدولها الزمني"><thead class="split-head"><tr>
-      <th style="width:26px">م</th><th style="width:54px">المرجع</th><th>الموضوع</th><th style="width:100px">المسؤول</th><th style="width:86px">الحالة</th><th style="width:72px">الاستحقاق</th>
+    out.push(sec(n++, `بيان ${W.many} وجدولها الزمني`, "◆ إجراء مسجّل &nbsp; ┆ تاريخ الاستحقاق &nbsp; │ تاريخ التقرير"));
+    out.push(h(`<table class="f-tbl gm" data-split data-cont="بيان ${W.many} وجدولها الزمني"><thead class="split-head"><tr>
+      <th style="width:26px">م</th><th style="width:54px">المرجع</th><th>${task ? "المهمة" : "الموضوع"}</th><th style="width:100px">${W.owner}</th><th style="width:86px">الحالة</th>${task ? `<th style="width:48px">الإنجاز</th>` : ""}<th style="width:72px">الاستحقاق</th>
       ${B.map(b => `<th class="m">${b.label}</th>`).join("")}</tr></thead><tbody class="split-body">
       ${topics.map((t, i) => `<tr><td class="num">${i + 1}</td><td class="num">${esc(t.ref)}</td><td>${esc(t.title)}</td><td>${esc(t.owner) || "—"}</td>
-        <td>${stIcon(t)}</td><td class="num ${isOverdue(t) ? "red" : ""}">${fmtH(t.dueDate)}</td>${cells(t)}</tr>`).join("")}
+        <td>${stIcon(t)}</td>${task ? `<td class="num">${progressOf(t)}%</td>` : ""}<td class="num ${isOverdue(t) ? "red" : ""}">${fmtH(t.dueDate)}</td>${cells(t)}</tr>`).join("")}
       </tbody></table>`));
 
     // latest updates
@@ -2832,7 +3355,7 @@ $("#btnReportSettings").onclick = openSettingsDialog;
     if (latest.length) {
       out.push(sec(n++, "أبرز المستجدات"));
       out.push(h(`<table class="f-tbl" data-split data-cont="أبرز المستجدات"><thead class="split-head"><tr><th style="width:26px">م</th><th style="width:82px">التاريخ</th><th style="width:54px">المرجع</th><th style="width:120px">النوع / الأداة</th><th>التفاصيل</th></tr></thead>
-        <tbody class="split-body">${latest.map(({ t, e }, i) => `<tr><td class="num">${i + 1}</td><td class="num">${fmtH(e.date)}</td><td class="num">${esc(t.ref)}</td><td>${evLabel(e)}</td>
+        <tbody class="split-body">${latest.map(({ t, e }, i) => `<tr><td class="num">${i + 1}</td><td class="num">${fmtH(e.date)}</td><td class="num">${esc(t.ref)}</td><td>${evLabel(e, t)}</td>
         <td>${esc(clip(e.text, 140))} <span class="mut">– ${esc(t.title)}</span></td></tr>`).join("")}</tbody></table>`));
     }
 
@@ -2848,7 +3371,7 @@ $("#btnReportSettings").onclick = openSettingsDialog;
   /* ---------- numbered milestone strip with collision-free labels ---------- */
   function strip(t) {
     const evs = sortedEvents(t), today = todayISO();
-    const items = evs.map((e, i) => ({ d: e.date, n: i + 1, l1: fmtH(e.date), l2: e.tool && TOOLS[e.tool] ? TOOLS[e.tool].ar : evTypeAr(e), kind: e.type === "close" ? "end" : "ev" }));
+    const items = evs.map((e, i) => ({ d: e.date, n: i + 1, l1: fmtH(e.date), l2: e.tool && TOOLS[e.tool] ? TOOLS[e.tool].ar : evTypeAr(e, t), kind: e.type === "close" ? "end" : "ev" }));
     if (t.dueDate) items.push({ d: t.dueDate, l1: fmtH(t.dueDate), l2: "الاستحقاق", kind: "due" });
     if (t.status !== "closed") items.push({ d: today, l1: fmtH(today), l2: "تاريخ التقرير", kind: "now" });
     const sc = timeScale(items.map(i => i.d), 0.01);
@@ -2884,20 +3407,35 @@ $("#btnReportSettings").onclick = openSettingsDialog;
     const out = [], evs = sortedEvents(t);
     out.push(onNewPage(h(`<div class="f-ttl"><h1>${esc(t.title)}</h1></div>`), { kind: "topic", t }));
     out.push(sec(n++, "البيانات"));
-    const late = lateDays(t);
-    out.push(h(`<div class="f-info">
+    const late = lateDays(t), task = isTask(t);
+    if (task) out.push(h(`<div class="f-info">
+      <div><span>المكلَّف:</span>${esc(t.owner) || "—"}</div><div><span>الأولوية:</span>${PRIORITY[t.priority]}</div><div><span>الحالة:</span>${stAr(t)}</div><div><span>نسبة الإنجاز:</span><b>${progressOf(t)}%</b></div>
+      <div><span>تاريخ البدء:</span>${fmtH(t.openDate)}</div><div><span>تاريخ الاستحقاق:</span>${fmtH(t.dueDate)}</div>
+      <div><span>${t.status === "closed" ? "تاريخ الإنجاز:" : "مدة التنفيذ:"}</span>${t.status === "closed" ? fmtH(t.closeDate) : dur(ageDays(t))}</div>
+      <div><span>${t.status === "closed" ? "مدة الإنجاز:" : "التأخير:"}</span>${t.status === "closed" ? dur(ageDays(t)) : late ? `<b class="red">${dur(late)}</b>` : "لا يوجد"}</div>
+      <div class="wide"><span>الموضوع المرتبط:</span>${taskTopicName(t)}</div>
+      ${t.description ? `<div class="wide"><span>التفاصيل:</span>${esc(t.description)}</div>` : ""}</div>`));
+    else out.push(h(`<div class="f-info">
       <div><span>الجهة ذات العلاقة:</span>${esc(t.party) || "—"}</div><div><span>المسؤول:</span>${esc(t.owner) || "—"}</div><div><span>الأولوية:</span>${PRIORITY[t.priority]}</div><div><span>الحالة:</span>${STATUS[t.status].ar}</div>
       <div><span>تاريخ الفتح:</span>${fmtH(t.openDate)}</div><div><span>تاريخ الاستحقاق:</span>${fmtH(t.dueDate)}</div>
       <div><span>${t.status === "closed" ? "تاريخ الإقفال:" : "مدة المتابعة:"}</span>${t.status === "closed" ? fmtH(t.closeDate) : dur(ageDays(t))}</div>
       <div><span>${t.status === "closed" ? "مدة المعالجة:" : "التأخير:"}</span>${t.status === "closed" ? dur(ageDays(t)) : late ? `<b class="red">${dur(late)}</b>` : "لا يوجد"}</div>
       ${t.description ? `<div class="wide"><span>الخلفية:</span>${esc(t.description)}</div>` : ""}</div>`));
+    const steps = task ? checklistTable(t, "f-tbl", `الخطوات الفرعية – ${t.ref}`) : null;
+    if (steps) { out.push(sec(n++, "الخطوات الفرعية", `${t.checklist.filter(x => x.done).length} منجزة من ${t.checklist.length}`)); out.push(steps); }
     out.push(sec(n++, "المسار الزمني"));
     out.push(strip(t));
     out.push(sec(n++, "سجل الإجراءات"));
     out.push(h(`<table class="f-tbl log" data-split data-cont="سجل الإجراءات – ${esc(t.ref)}"><thead class="split-head"><tr><th style="width:26px">م</th><th style="width:76px">التاريخ</th><th style="width:56px">النوع</th><th style="width:78px">الأداة</th><th style="width:88px">رقم الخطاب / المحضر / القرار</th><th>التفاصيل</th><th style="width:100px">المنفذ</th><th style="width:100px">المستلم</th><th style="width:56px">الفاصل</th></tr></thead>
-      <tbody class="split-body">${evs.map((e, i) => `<tr><td class="num">${i + 1}</td><td class="num">${fmtH(e.date)}</td><td>${evTypeAr(e)}</td><td>${e.tool && TOOLS[e.tool] ? TOOLS[e.tool].ar : "—"}</td><td class="num"><bdi>${esc(e.docRef) || "—"}</bdi></td><td class="pre">${esc(e.text)}</td><td>${esc(e.by) || "—"}</td><td>${esc(e.to) || "—"}</td>
+      <tbody class="split-body">${evs.map((e, i) => `<tr><td class="num">${i + 1}</td><td class="num">${fmtH(e.date)}</td><td>${evTypeAr(e, t)}</td><td>${e.tool && TOOLS[e.tool] ? TOOLS[e.tool].ar : "—"}</td><td class="num"><bdi>${esc(e.docRef) || "—"}</bdi></td><td class="pre">${esc(e.text)}</td><td>${esc(e.by) || "—"}</td><td>${esc(e.to) || "—"}</td>
         <td class="num">${i ? dur(daysBetween(evs[i - 1].date, e.date)) : "—"}</td></tr>`).join("")}</tbody></table>`));
-    out.push(h(`<div class="f-note"><b>${t.status === "closed" ? "نتيجة الإقفال" : "الوضع الحالي"}: </b>${topicHeadline(t)}.</div>`));
+    out.push(h(`<div class="f-note"><b>${t.status === "closed" ? (task ? "نتيجة الإنجاز" : "نتيجة الإقفال") : "الوضع الحالي"}: </b>${topicHeadline(t)}.</div>`));
+    const tk = task ? null : linkedTasksTable(t, "f-tbl", `مهام الموضوع – ${t.ref}`);
+    if (tk) {
+      const all = linkedTasks(t.id);
+      out.push(sec(n++, "مهام الموضوع", `${all.filter(x => x.status === "closed").length} منجزة من ${all.length}`));
+      out.push(tk);
+    }
     const nx = lines(t.nextSteps), rk = lines(t.risks);
     if (nx.length || rk.length || (t.decision || "").trim()) {
       out.push(sec(n++, "الخطوات التالية والملاحظات"));
@@ -2941,12 +3479,12 @@ $("#btnReportSettings").onclick = openSettingsDialog;
 
   function shell(ctx, page, first) {
     const S = ctx.S;
-    const label = page.kind === "topic" ? `متابعة موضوع · ${esc(page.t.ref)}` : "ملخص تنفيذي";
-    const right = page.kind === "topic" ? esc(page.t.title) : `${esc(S.reportTitle)} · ${esc(ctx.period)}`;
+    const label = page.kind === "topic" ? `متابعة ${isTask(page.t) ? "مهمة" : "موضوع"} · ${esc(page.t.ref)}` : "ملخص تنفيذي";
+    const right = page.kind === "topic" ? esc(page.t.title) : `${esc(ctx.reportTitle)} · ${esc(ctx.period)}`;
     return `<div class="trk"><b>${label}${first ? "" : " (تابع)"}</b><span>${right}</span></div>
       <div class="pg-body"></div>
       <div class="foot">${ctx.logo ? `<img src="${ctx.logo}" alt="">` : ""}<span class="lg">${esc(S.org || "نظام متابعة المواضيع")}</span>
-        <span>المصدر: نظام متابعة المواضيع، بيانات حتى ${fmtLong(todayISO())}${S.classification ? " · " + esc(S.classification) : ""}</span><span class="pn"><span class="pg-n"></span></span></div>`;
+        <span>المصدر: نظام متابعة المواضيع والمهام، بيانات حتى ${fmtLong(todayISO())}${S.classification ? " · " + esc(S.classification) : ""}</span><span class="pn"><span class="pg-n"></span></span></div>`;
   }
 
   const actionTitle = (html, page) => {
@@ -2956,7 +3494,7 @@ $("#btnReportSettings").onclick = openSettingsDialog;
   const h3 = (t, small) => `<div class="c-h3">${t}${small ? `<small>${small}</small>` : ""}</div>`;
 
   /* ---------- Gantt ---------- */
-  function gantt(topics) {
+  function gantt(topics, kind) {
     const today = todayISO();
     const sc = timeScale([today, ...topics.flatMap(t => [t.openDate, endDate(t), t.dueDate])]);
     const grid = sc.ticks.map(k => `<span class="gl" style="right:${sc.x(k.t)}%"></span>`).join("");
@@ -2968,25 +3506,25 @@ $("#btnReportSettings").onclick = openSettingsDialog;
         ${t.status === "closed" ? `<span class="ok" style="right:${sc.x(t.closeDate)}%">✓</span>` : t.dueDate ? `<span class="dd" style="right:${sc.x(t.dueDate)}%"></span>` : ""}
       </div></div>`).join("");
     return { head: `<div class="g-row g-ax"><div></div><div class="ax">${sc.ticks.map(k => `<span style="right:${sc.x(k.t)}%">${k.label}</span>`).join("")}</div></div>`, rows,
-      legend: `<div class="lgd">${["closed", "progress", "open", "hold"].map(k => `<span><i style="width:16px;height:6px;background:${stc(k)}"></i>${STATUS[k].ar}</span>`).join("")}
+      legend: `<div class="lgd">${["closed", "progress", "open", "hold"].map(k => `<span><i style="width:16px;height:6px;background:${stc(k)}"></i>${stLabel(k, kind)}</span>`).join("")}
         <span><i class="msi"></i>إجراء</span><span><i style="width:2px;height:12px;background:var(--red)"></i>الاستحقاق</span>
         <span><i style="width:1px;height:12px;background:var(--navy)"></i>اليوم ${fmtShort(today)}</span></div>` };
   }
 
   /* ---------- summary ---------- */
   function summary(ctx, topics) {
-    const s = stats(topics);
+    const s = stats(topics), task = ctx.kind === "task";
     const out = [actionTitle(summaryHeadline(topics), { kind: "summary" })];
     out.push(h(`<div class="c-kp">
-      <div><b>${s.total}</b><span>مواضيع مسجّلة</span></div>
-      <div><b>${s.active}</b><span>قيد المتابعة</span></div>
-      <div><b>${s.pct}<small>%</small></b><span>نسبة الإقفال</span></div>
+      <div><b>${s.total}</b><span>${task ? "مهام مسجّلة" : "مواضيع مسجّلة"}</span></div>
+      <div><b>${s.active}</b><span>${task ? "قيد التنفيذ" : "قيد المتابعة"}</span></div>
+      ${task ? `<div><b>${avgProgress(topics.filter(t => t.status !== "closed"))}<small>%</small></b><span>متوسط إنجاز غير المنجزة</span></div>` : `<div><b>${s.pct}<small>%</small></b><span>نسبة الإقفال</span></div>`}
       <div><b class="${s.overdue.length ? "red" : ""}">${s.overdue.length}</b><span>متأخر عن الاستحقاق</span></div>
-      <div><b>${s.avgClose === null ? "—" : s.avgClose}<small>${s.avgClose === null ? "" : " يوماً"}</small></b><span>متوسط مدة الإقفال</span></div></div>`));
-    const g = gantt(topics);
+      <div><b>${s.avgClose === null ? "—" : s.avgClose}<small>${s.avgClose === null ? "" : " يوماً"}</small></b><span>${task ? "متوسط مدة الإنجاز" : "متوسط مدة الإقفال"}</span></div></div>`));
+    const g = gantt(topics, ctx.kind);
     const kp = keyPoints(topics), dec = decisionsOf(topics);
-    out.push(h(`<div class="c-main" data-split data-cont="الجدول الزمني للمواضيع">
-      <div class="c-gantt" style="--rh:${Math.max(46, Math.min(62, Math.floor(380 / topics.length)))}px">${h3("الجدول الزمني للمواضيع", `${fmtLong(s.from)} – ${fmtLong(todayISO())}`)}
+    out.push(h(`<div class="c-main" data-split data-cont="الجدول الزمني ل${ctx.W.many}">
+      <div class="c-gantt" style="--rh:${Math.max(46, Math.min(62, Math.floor(380 / topics.length)))}px">${h3("الجدول الزمني ل" + ctx.W.many, `${fmtLong(s.from)} – ${fmtLong(todayISO())}`)}
         <div class="split-head">${g.head}</div><div class="split-body">${g.rows}</div>${g.legend}</div>
       <div class="c-side" data-first-only>${h3("أبرز النقاط")}
         <ol>${kp.map(p => `<li class="${p.tone}"><span>${p.title ? `<b>${esc(p.title)}</b>: ` : ""}${esc(p.text)}</span></li>`).join("") || "<li><span>لا توجد ملاحظات.</span></li>"}</ol>
@@ -3006,14 +3544,15 @@ $("#btnReportSettings").onclick = openSettingsDialog;
         const i = from + j, now = e.type === "now", nx = all[i + 1];
         return `<div class="st ${now ? "now" : ""}"><div class="d">${fmtShort(e.date)}<small>${yearOf(e.date)}</small></div>
           <span class="dot"></span>${nx && j < chunk.length - 1 ? `<span class="gap">${dur(daysBetween(e.date, nx.date))}</span>` : ""}
-          <div class="k">${now ? "الوضع الحالي" : evLabel(e)}</div><p>${esc(clip(e.text, now ? 140 : 190))}</p>${parties(e) ? `<div class="by">${parties(e)}</div>` : ""}</div>`;
+          <div class="k">${now ? "الوضع الحالي" : evLabel(e, t)}</div><p>${esc(clip(e.text, now ? 140 : 190))}</p>${parties(e) ? `<div class="by">${parties(e)}</div>` : ""}</div>`;
       }).join("")}</div>`);
   }
 
   function topic(ctx, t) {
     const out = [actionTitle(topicHeadline(t), { kind: "topic", t })];
     const evs = sortedEvents(t).slice();
-    if (t.status !== "closed") evs.push({ date: todayISO(), type: "now", text: isOverdue(t) ? `متأخر ${dur(lateDays(t))} عن الاستحقاق` : t.dueDate ? `متبقٍ ${dur(daysBetween(todayISO(), t.dueDate))} على الاستحقاق` : `مفتوح منذ ${dur(ageDays(t))}` });
+    const task = isTask(t);
+    if (t.status !== "closed") evs.push({ date: todayISO(), type: "now", text: (isOverdue(t) ? `${task ? "متأخرة" : "متأخر"} ${dur(lateDays(t))} عن الاستحقاق` : t.dueDate ? `متبقٍ ${dur(daysBetween(todayISO(), t.dueDate))} على الاستحقاق` : `${task ? "قيد التنفيذ" : "مفتوح"} منذ ${dur(ageDays(t))}`) + (task ? ` · الإنجاز ${progressOf(t)}%` : "") });
     const span = t.dueDate ? Math.max(1, daysBetween(t.openDate, t.dueDate)) : 0;
     const used = span ? Math.round(ageDays(t) / span * 100) : 0;
     const fillW = span ? Math.min(100, 100 / Math.max(1, used / 100)) : 100;
@@ -3021,12 +3560,14 @@ $("#btnReportSettings").onclick = openSettingsDialog;
       <div class="t"><span class="f" style="width:${used > 100 ? fillW : used}%"></span>${used > 100 ? `<span class="o" style="right:${fillW}%;left:0"></span>` : ""}</div>
       <div class="lb"><span>${fmtH(t.openDate)}</span><span>الاستحقاق ${fmtH(t.dueDate)}</span></div></div>` : "";
     out.push(h(`<div class="c-tp">
-      <div class="c-fact">${h3("بطاقة الموضوع")}<dl>
-        <dt>المرجع</dt><dd>${esc(t.ref)}</dd><dt>التصنيف</dt><dd>${esc(t.category) || "—"}</dd><dt>الجهة</dt><dd>${esc(t.party) || "—"}</dd>
-        <dt>المسؤول</dt><dd>${esc(t.owner) || "—"}</dd><dt>الأولوية</dt><dd>${PRIORITY[t.priority]}</dd><dt>الحالة</dt><dd>${STATUS[t.status].ar}</dd>
-        <dt>تاريخ الفتح</dt><dd>${fmtH(t.openDate)}</dd><dt>الاستحقاق</dt><dd class="${isOverdue(t) ? "red" : ""}">${fmtH(t.dueDate)}</dd>
-        ${t.status === "closed" ? `<dt>الإقفال</dt><dd>${fmtH(t.closeDate)}</dd>` : `<dt>آخر إجراء</dt><dd>قبل ${dur(sinceLast(t))}</dd>`}
-        <dt>عدد الإجراءات</dt><dd>${realEvents(t).length}</dd></dl>${meter}</div>
+      <div class="c-fact">${h3(task ? "بطاقة المهمة" : "بطاقة الموضوع")}<dl>
+        <dt>المرجع</dt><dd>${esc(t.ref)}</dd>
+        ${task ? `<dt>الموضوع</dt><dd>${taskTopicName(t)}</dd>` : `<dt>التصنيف</dt><dd>${esc(t.category) || "—"}</dd><dt>الجهة</dt><dd>${esc(t.party) || "—"}</dd>`}
+        <dt>${task ? "المكلَّف" : "المسؤول"}</dt><dd>${esc(t.owner) || "—"}</dd><dt>الأولوية</dt><dd>${PRIORITY[t.priority]}</dd><dt>الحالة</dt><dd>${stAr(t)}</dd>
+        ${task ? `<dt>نسبة الإنجاز</dt><dd>${progressOf(t)}%</dd>` : ""}
+        <dt>${task ? "تاريخ البدء" : "تاريخ الفتح"}</dt><dd>${fmtH(t.openDate)}</dd><dt>الاستحقاق</dt><dd class="${isOverdue(t) ? "red" : ""}">${fmtH(t.dueDate)}</dd>
+        ${t.status === "closed" ? `<dt>${task ? "الإنجاز" : "الإقفال"}</dt><dd>${fmtH(t.closeDate)}</dd>` : `<dt>آخر إجراء</dt><dd>قبل ${dur(sinceLast(t))}</dd>`}
+        ${task ? "" : `<dt>عدد الإجراءات</dt><dd>${realEvents(t).length}</dd>`}</dl>${meter}</div>
       <div class="c-right">${h3("المسار الزمني للإجراءات", "الأيام بين كل إجراءين على المحور")}
         ${t.description ? `<p class="c-desc">${esc(clip(t.description, 300))}</p>` : ""}
         <div class="c-slot"></div></div></div>`));
@@ -3034,12 +3575,19 @@ $("#btnReportSettings").onclick = openSettingsDialog;
     const first = out[1].querySelector(".c-slot");
     first.replaceWith(steps(evs, 0, t));
     for (let i = PER; i < evs.length; i += PER) out.push(steps(evs, i, t));
+    // task: its sub-steps; topic: its tasks
+    const tbl = task ? checklistTable(t, "c-tbl", `الخطوات الفرعية – ${t.ref}`) : linkedTasksTable(t, "c-tbl", `مهام الموضوع – ${t.ref}`);
+    if (tbl) {
+      const all = task ? t.checklist : linkedTasks(t.id), done = all.filter(x => task ? x.done : x.status === "closed").length;
+      out.push(h(`<div data-keep="1" class="c-sec">${h3(task ? "الخطوات الفرعية" : "مهام الموضوع", `${done} منجزة من ${all.length}`)}</div>`));
+      out.push(tbl);
+    }
     const nx = lines(t.nextSteps), rk = lines(t.risks), dc = (t.decision || "").trim();
     if (nx.length || rk.length || dc) out.push(h(`<div class="c-nx">
       ${nx.length ? `<div>${h3("الخطوات التالية")}<ul>${nx.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
       ${rk.length ? `<div class="r">${h3("المخاطر")}<ul>${rk.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
       ${dc ? `<div class="ask"><h4>القرار المطلوب</h4><p>${esc(dc)}</p></div>` : ""}</div>`));
-    else if (t.status === "closed" && t.closeNote) out.push(h(`<div class="c-nx"><div>${h3("نتيجة الإقفال")}<p>${esc(t.closeNote)}</p></div></div>`));
+    else if (t.status === "closed" && t.closeNote) out.push(h(`<div class="c-nx"><div>${h3(task ? "نتيجة الإنجاز" : "نتيجة الإقفال")}<p>${esc(t.closeNote)}</p></div></div>`));
     return out;
   }
 
@@ -3078,16 +3626,22 @@ $("#btnReportSettings").onclick = openSettingsDialog;
 
   function shell(ctx, page, first) {
     const S = ctx.S;
-    const foot = `<div class="foot"><span>${esc(S.footer || S.reportTitle)}${S.classification ? " · " + esc(S.classification) : ""}</span><span>صفحة <span class="pg-n"></span> من <span class="pg-t"></span></span></div>`;
+    const foot = `<div class="foot"><span>${esc(S.footer || ctx.reportTitle)}${S.classification ? " · " + esc(S.classification) : ""}</span><span>صفحة <span class="pg-n"></span> من <span class="pg-t"></span></span></div>`;
     if (!first) {
-      const ttl = page.kind === "topic" ? `${esc(page.t.ref)} · ${esc(page.t.title)}` : esc(S.reportTitle);
+      const ttl = page.kind === "topic" ? `${esc(page.t.ref)} · ${esc(page.t.title)}` : esc(ctx.reportTitle);
       return `<div class="band">${logo(S)}<b>${esc(S.org || "نظام متابعة المواضيع")}</b><span>${ttl}</span></div><div class="pg-body"></div>${foot}`;
     }
     const top = right => `<div class="top">${logo(S)}<div class="o"><b>${esc(S.org || "نظام متابعة المواضيع")}</b><span>${esc(S.dept)}</span></div><div class="d">${right}</div></div>`;
     if (page.kind === "topic") {
-      const t = page.t;
+      const t = page.t, task = isTask(t);
       let ring = "";
-      if (t.dueDate && t.status !== "closed") {
+      if (task && t.status !== "closed") {
+        const used = progressOf(t), R = 26, C = 2 * Math.PI * R, col = isOverdue(t) ? RED : "#1baf7a";
+        ring = `<div class="ring"><svg width="64" height="64"><circle cx="32" cy="32" r="${R}" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="7"/>
+          <circle cx="32" cy="32" r="${R}" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C * used / 100} ${C}" transform="rotate(-90 32 32)"/>
+          <text x="32" y="37" text-anchor="middle" font-family="Tajawal" font-weight="800" font-size="14" fill="#fff">${used}%</text></svg>
+          <div class="t"><b>نسبة الإنجاز</b><span>${(t.checklist || []).length ? `${t.checklist.filter(x => x.done).length} من ${t.checklist.length} خطوات` : t.dueDate ? `الاستحقاق ${fmtLong(t.dueDate)}` : `منذ ${dur(ageDays(t))}`}</span></div></div>`;
+      } else if (t.dueDate && t.status !== "closed") {
         const span = Math.max(1, daysBetween(t.openDate, t.dueDate)), used = Math.round(ageDays(t) / span * 100), R = 26, C = 2 * Math.PI * R;
         const col = used > 100 ? RED : used > 75 ? "#eda100" : "#1baf7a";
         ring = `<div class="ring"><svg width="64" height="64"><circle cx="32" cy="32" r="${R}" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="7"/>
@@ -3095,36 +3649,36 @@ $("#btnReportSettings").onclick = openSettingsDialog;
           <text x="32" y="37" text-anchor="middle" font-family="Tajawal" font-weight="800" font-size="14" fill="#fff">${used}%</text></svg>
           <div class="t"><b>من المهلة مستهلك</b><span>${dur(ageDays(t))} من أصل ${dur(span)}</span></div></div>`;
       } else if (t.status === "closed") {
-        ring = `<div class="ring"><span class="okc">${icon("close", 26, "#fff", 3)}</span><div class="t"><b>أُقفل ${fmtLong(t.closeDate)}</b><span>بعد ${dur(ageDays(t))} من الفتح</span></div></div>`;
+        ring = `<div class="ring"><span class="okc">${icon("close", 26, "#fff", 3)}</span><div class="t"><b>${task ? "أُنجزت" : "أُقفل"} ${fmtLong(t.closeDate)}</b><span>بعد ${dur(ageDays(t))} من ${task ? "البدء" : "الفتح"}</span></div></div>`;
       }
-      return `<div class="hero"><div class="glow"></div>${top(`<b>${esc(t.ref)}</b>${esc(t.category || "")}`)}
+      return `<div class="hero"><div class="glow"></div>${top(`<b>${esc(t.ref)}</b>${task ? (getTopic(t.topicId) ? "مهمة · " + esc(getTopic(t.topicId).ref) : "مهمة مستقلة") : esc(t.category || "")}`)}
         <div class="h1 sm">${esc(t.title)}</div>${t.description ? `<div class="sub">${esc(clip(t.description, 120))}</div>` : ""}
-        <div class="chips"><span class="chip" style="background:${SC[t.status]};color:${t.status === "progress" ? "#0f172a" : "#fff"}">${STATUS[t.status].ar}</span>
-          ${isOverdue(t) ? `<span class="chip" style="background:${RED}">متأخر ${dur(lateDays(t))}</span>` : ""}
+        <div class="chips"><span class="chip" style="background:${SC[t.status]};color:${t.status === "progress" ? "#0f172a" : "#fff"}">${stAr(t)}</span>
+          ${isOverdue(t) ? `<span class="chip" style="background:${RED}">${task ? "متأخرة" : "متأخر"} ${dur(lateDays(t))}</span>` : ""}
           <span class="chip" style="background:rgba(255,255,255,.12)">أولوية ${PRIORITY[t.priority]}</span>
           ${t.owner ? `<span class="chip" style="background:rgba(255,255,255,.12)">${esc(t.owner)}</span>` : ""}</div>${ring}</div>
         <div class="pg-body"></div>${foot}`;
     }
-    const s = page.s;
+    const s = page.s, task = ctx.kind === "task";
     return `<div class="hero big"><div class="glow"></div>${top(`<b>${fmtLong(todayISO())}</b>${esc(ctx.period)}`)}
-      <div class="h1">${esc(S.reportTitle)}</div><div class="sub">${summaryHeadline(ctx.topics).replace(/<\/?em>/g, "")}</div></div>
+      <div class="h1">${esc(ctx.reportTitle)}</div><div class="sub">${summaryHeadline(ctx.topics).replace(/<\/?em>/g, "")}</div></div>
       <div class="kp">
-        ${kpi("list", "#2a78d6", s.total, "إجمالي المواضيع")}
-        ${kpi("trend", "#eda100", s.active, "قيد المتابعة")}
-        ${kpi("close", "#1baf7a", `${s.pct}<small>%</small>`, "نسبة الإقفال")}
+        ${kpi("list", "#2a78d6", s.total, "إجمالي " + ctx.W.many)}
+        ${kpi("trend", "#eda100", s.active, task ? "قيد التنفيذ" : "قيد المتابعة")}
+        ${task ? kpi("close", "#1baf7a", `${avgProgress(ctx.topics.filter(t => t.status !== "closed"))}<small>%</small>`, "متوسط إنجاز غير المنجزة") : kpi("close", "#1baf7a", `${s.pct}<small>%</small>`, "نسبة الإقفال")}
         ${kpi("alert", RED, s.overdue.length, "متأخر عن الاستحقاق")}
-        ${kpi("clock", "#6250d6", s.avgClose === null ? "—" : `${s.avgClose}<small> يوماً</small>`, "متوسط مدة الإقفال")}
+        ${kpi("clock", "#6250d6", s.avgClose === null ? "—" : `${s.avgClose}<small> يوماً</small>`, task ? "متوسط مدة الإنجاز" : "متوسط مدة الإقفال")}
       </div><div class="pg-body"></div>${foot}`;
   }
 
   /* ---------- summary ---------- */
   function summary(ctx, topics) {
-    const s = stats(topics), today = todayISO();
+    const s = stats(topics), today = todayISO(), kind = ctx.kind, task = kind === "task";
     const sc = timeScale([today, ...topics.flatMap(t => [t.openDate, endDate(t), t.dueDate])]);
     const grid = sc.ticks.map(k => `<span class="gl" style="right:${sc.x(k.t)}%"></span>`).join("");
     const rows = topics.map((t, i) => {
       const e = endDate(t), lf = isOverdue(t) ? t.dueDate : null;
-      const lbl = t.status === "closed" ? `✓ ${fmtShort(t.closeDate)}` : lf ? `متأخر ${dur(lateDays(t))}` : t.dueDate ? `الاستحقاق ${fmtShort(t.dueDate)}` : "";
+      const lbl = (t.status === "closed" ? `✓ ${fmtShort(t.closeDate)}` : lf ? `${task ? "متأخرة" : "متأخر"} ${dur(lateDays(t))}` : t.dueDate ? `الاستحقاق ${fmtShort(t.dueDate)}` : "") + (task && t.status !== "closed" ? ` · ${progressOf(t)}%` : "");
       return `<div class="g-row"><div class="nm"><span class="dot" style="background:${SC[t.status]}"></span><div><b>${esc(t.title)}</b><span>${esc(t.ref)}${t.owner ? " · " + esc(t.owner) : ""}</span></div></div>
         <div class="tr">${grid}<span class="today ${i === topics.length - 1 ? "last" : ""}" style="right:${sc.x(today)}%"></span>
           <span class="bar" style="right:${sc.x(t.openDate)}%;width:${Math.max(0.6, sc.x(lf || e) - sc.x(t.openDate))}%;background:${SC[t.status]}"></span>
@@ -3138,25 +3692,26 @@ $("#btnReportSettings").onclick = openSettingsDialog;
     const ks = ["closed", "progress", "hold", "open"].filter(k => s[k]);
     const arcs = ks.map(k => { const L = C * s[k] / s.total; const a = `<circle cx="60" cy="60" r="${R}" fill="none" stroke="${SC[k]}" stroke-width="16" stroke-dasharray="${Math.max(0.1, L - (ks.length > 1 ? 3 : 0))} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"/>`; off += L; return a; }).join("");
     const att = [];
-    s.overdue.sort((a, b) => lateDays(b) - lateDays(a)).forEach(t => att.push(["alert", RED, t, `متأخر ${dur(lateDays(t))} · آخر إجراء قبل ${dur(sinceLast(t))}`]));
-    topics.filter(t => t.status === "hold").forEach(t => att.push(["pause", SC.hold, t, `معلّق · آخر إجراء قبل ${dur(sinceLast(t))}`]));
-    s.dueSoon.filter(t => t.status !== "hold").forEach(t => att.push(["clock", "#eda100", t, `يستحق خلال ${dur(daysBetween(today, t.dueDate))}`]));
+    const pc = t => task ? ` · الإنجاز ${progressOf(t)}%` : "";
+    s.overdue.sort((a, b) => lateDays(b) - lateDays(a)).forEach(t => att.push(["alert", RED, t, `${task ? "متأخرة" : "متأخر"} ${dur(lateDays(t))} · آخر إجراء قبل ${dur(sinceLast(t))}${pc(t)}`]));
+    topics.filter(t => t.status === "hold").forEach(t => att.push(["pause", SC.hold, t, `${task ? "معلّقة" : "معلّق"} · آخر إجراء قبل ${dur(sinceLast(t))}${pc(t)}`]));
+    s.dueSoon.filter(t => t.status !== "hold").forEach(t => att.push(["clock", "#eda100", t, `${task ? "تستحق" : "يستحق"} خلال ${dur(daysBetween(today, t.dueDate))}${pc(t)}`]));
     s.stale.filter(t => !isOverdue(t) && t.status !== "hold").forEach(t => att.push(["clock", SC.open, t, `لا تحديث منذ ${dur(sinceLast(t))}`]));
 
-    return [onNewPage(h(`<div class="m-row" data-split data-cont="المخطط الزمني للمواضيع">
-      <div class="card m-gantt" style="--rh:${Math.max(44, Math.min(58, Math.floor(360 / topics.length)))}px"><h3>${icon("trend", 18, SC.open)} المخطط الزمني للمواضيع<small>${fmtLong(s.from)} – ${fmtLong(today)}</small></h3>
+    return [onNewPage(h(`<div class="m-row" data-split data-cont="المخطط الزمني ل${ctx.W.many}">
+      <div class="card m-gantt" style="--rh:${Math.max(44, Math.min(58, Math.floor(360 / topics.length)))}px"><h3>${icon("trend", 18, SC.open)} المخطط الزمني ل${ctx.W.many}<small>${fmtLong(s.from)} – ${fmtLong(today)}</small></h3>
         <div class="split-head"><div class="g-row g-ax"><div></div><div class="ax">${sc.ticks.map(k => `<span style="right:${sc.x(k.t)}%">${k.label}</span>`).join("")}</div></div></div>
         <div class="split-body">${rows}</div>
-        <div class="lgd">${["open", "progress", "hold", "closed"].map(k => `<span><i style="background:${SC[k]}"></i>${STATUS[k].ar}</span>`).join("")}
+        <div class="lgd">${["open", "progress", "hold", "closed"].map(k => `<span><i style="background:${SC[k]}"></i>${stLabel(k, kind)}</span>`).join("")}
           <span><i class="hatch"></i>تجاوز الاستحقاق</span><span><i class="evi"></i>إجراء مسجّل</span><span><i style="width:2px;border-radius:0;background:#0f172a"></i>اليوم ${fmtShort(today)}</span></div></div>
       <div class="m-side" data-first-only>
         <div class="card"><h3>توزيع الحالات</h3><div class="donut">
           <svg width="120" height="120">${arcs}<text x="60" y="64" text-anchor="middle" font-family="Tajawal" font-weight="800" font-size="28" fill="#0f172a">${s.total}</text>
-          <text x="60" y="82" text-anchor="middle" font-family="Plex Arabic" font-size="10" fill="#94a3b8">موضوع</text></svg>
-          <div class="dl">${["open", "progress", "hold", "closed"].map(k => `<div><i style="background:${SC[k]}"></i>${STATUS[k].ar}<b>${s[k]}</b></div>`).join("")}</div></div></div>
+          <text x="60" y="82" text-anchor="middle" font-family="Plex Arabic" font-size="10" fill="#94a3b8">${task ? "مهمة" : "موضوع"}</text></svg>
+          <div class="dl">${["open", "progress", "hold", "closed"].map(k => `<div><i style="background:${SC[k]}"></i>${stLabel(k, kind)}<b>${s[k]}</b></div>`).join("")}</div></div></div>
         <div class="card grow"><h3>يحتاج انتباهك</h3>
           ${att.slice(0, 5).map(([ic, c, t, txt]) => `<div class="al"><span class="ic" style="background:${c}1f">${icon(ic, 15, c)}</span><div><b>${esc(clip(t.title, 46))}</b><span>${txt}</span></div></div>`).join("")
-            || `<div class="al"><span class="ic" style="background:#1baf7a1f">${icon("close", 15, "#1baf7a")}</span><div><b>لا توجد ملاحظات</b><span>لا تأخير ولا مواضيع راكدة</span></div></div>`}
+            || `<div class="al"><span class="ic" style="background:#1baf7a1f">${icon("close", 15, "#1baf7a")}</span><div><b>لا توجد ملاحظات</b><span>لا تأخير ولا ${task ? "مهام" : "مواضيع"} راكدة</span></div></div>`}
         </div></div></div>`), { kind: "summary", s })];
   }
 
@@ -3165,22 +3720,22 @@ $("#btnReportSettings").onclick = openSettingsDialog;
   function stepCard(evs, from, t, first) {
     const chunk = evs.slice(from, from + PER);
     return h(`<div class="card" data-cont="${esc(t.ref + " – " + t.title)}">
-      ${first ? `<h3>${icon("trend", 18, SC.open)} مسار الإجراءات<small>من الفتح حتى ${t.status === "closed" ? "الإقفال" : "اليوم"} · الأيام بين كل إجراءين</small></h3>` : ""}
+      ${first ? `<h3>${icon("trend", 18, SC.open)} مسار الإجراءات<small>من ${isTask(t) ? "البدء" : "الفتح"} حتى ${t.status === "closed" ? (isTask(t) ? "الإنجاز" : "الإقفال") : "اليوم"} · الأيام بين كل إجراءين</small></h3>` : ""}
       <div class="stp" style="grid-template-columns:repeat(${PER},1fr)">
         <span class="line" style="right:${100 / PER / 2}%;left:${(PER - chunk.length) / PER * 100 + 100 / PER / 2}%"></span>
         ${chunk.map((e, j) => {
           const now = e.type === "now", c = EC[e.type] || SC.open, nx = evs[from + j + 1];
           return `<div class="st" style="--c:${c}"><div class="n ${now ? "now" : ""}">${icon(now ? "clock" : evIcon(e), 18, now ? RED : "#fff")}</div>
             ${nx && j < chunk.length - 1 ? `<span class="gp">${dur(daysBetween(e.date, nx.date))}</span>` : ""}
-            <div class="c"><div class="d">${fmtShort(e.date)} <small>${yearOf(e.date)}</small></div><div class="ty">${now ? "الوضع الحالي" : evLabel(e)}</div>
+            <div class="c"><div class="d">${fmtShort(e.date)} <small>${yearOf(e.date)}</small></div><div class="ty">${now ? "الوضع الحالي" : evLabel(e, t)}</div>
             <p>${esc(clip(e.text, now ? 120 : 170))}</p>${parties(e) ? `<div class="by">${parties(e)}</div>` : ""}</div></div>`;
         }).join("")}</div></div>`);
   }
 
   function topic(ctx, t) {
-    const today = todayISO(), out = [];
+    const today = todayISO(), out = [], task = isTask(t);
     const evs = sortedEvents(t).slice();
-    if (t.status !== "closed") evs.push({ date: today, type: "now", text: isOverdue(t) ? `متأخر ${dur(lateDays(t))} عن الاستحقاق` : t.dueDate ? `متبقٍ ${dur(daysBetween(today, t.dueDate))} على الاستحقاق` : `مفتوح منذ ${dur(ageDays(t))}`, by: "" });
+    if (t.status !== "closed") evs.push({ date: today, type: "now", text: (isOverdue(t) ? `${task ? "متأخرة" : "متأخر"} ${dur(lateDays(t))} عن الاستحقاق` : t.dueDate ? `متبقٍ ${dur(daysBetween(today, t.dueDate))} على الاستحقاق` : `${task ? "قيد التنفيذ" : "مفتوح"} منذ ${dur(ageDays(t))}`) + (task ? ` · الإنجاز ${progressOf(t)}%` : ""), by: "" });
     for (let i = 0; i < evs.length; i += PER) {
       const c = stepCard(evs, i, t, i === 0);
       out.push(i === 0 ? onNewPage(c, { kind: "topic", t }) : c);
@@ -3203,10 +3758,15 @@ $("#btnReportSettings").onclick = openSettingsDialog;
     const gaps = real.slice(1).map((e, i) => daysBetween(real[i].date, e.date));
     const nx = lines(t.nextSteps), rk = lines(t.risks), dc = (t.decision || "").trim();
     const extras = [];
-    if (t.status === "closed" && t.closeNote) extras.push(`<div class="card ok"><h3>${icon("close", 16, "#1baf7a", 3)} نتيجة الإقفال</h3><p>${esc(clip(t.closeNote, 260))}</p></div>`);
+    if (t.status === "closed" && t.closeNote) extras.push(`<div class="card ok"><h3>${icon("close", 16, "#1baf7a", 3)} ${task ? "نتيجة الإنجاز" : "نتيجة الإقفال"}</h3><p>${esc(clip(t.closeNote, 260))}</p></div>`);
     if (nx.length) extras.push(`<div class="card"><h3>${icon("trend", 16, SC.open)} الخطوات التالية</h3><ul>${nx.slice(0, 5).map(x => `<li>${esc(clip(x, 90))}</li>`).join("")}</ul></div>`);
     if (rk.length) extras.push(`<div class="card"><h3>${icon("alert", 16, RED)} المخاطر</h3><ul class="r">${rk.slice(0, 5).map(x => `<li>${esc(clip(x, 90))}</li>`).join("")}</ul></div>`);
     if (dc) extras.push(`<div class="card dark"><h3>القرار المطلوب</h3><p>${esc(clip(dc, 220))}</p></div>`);
+    if (task && (t.checklist || []).length) {
+      const c = t.checklist, left = c.filter(x => !x.done);
+      extras.push(`<div class="card"><h3>${icon("list", 16, SC.open)} الخطوات الفرعية<small>${c.length - left.length} من ${c.length}</small></h3><ul class="m-steps">
+        ${c.slice(0, 6).map(x => `<li class="${x.done ? "done" : ""}">${esc(clip(x.text, 80))}</li>`).join("")}${c.length > 6 ? `<li class="more">و${c.length - 6} خطوات أخرى</li>` : ""}</ul></div>`);
+    }
     if (!extras.length) {
       const types = {}, tools = {};
       realEvents(t).forEach(e => { types[e.type] = (types[e.type] || 0) + 1; if (e.tool && TOOLS[e.tool]) tools[e.tool] = (tools[e.tool] || 0) + 1; });
@@ -3217,13 +3777,25 @@ $("#btnReportSettings").onclick = openSettingsDialog;
     }
     const ex = extras.slice(0, 3), narrow = ex.length > 1;
     out.push(h(`<div class="m-row2 ${ex.length > 1 ? "x" + (ex.length + 1) : ""}">
-      <div class="card"><h3>بيانات الموضوع</h3><div class="facts ${narrow ? "narrow" : ""}">
-        <div><span>الجهة ذات العلاقة</span><b>${esc(t.party) || "—"}</b></div><div><span>المسؤول</span><b>${esc(t.owner) || "—"}</b></div>
-        <div><span>تاريخ الفتح</span><b>${fmtH(t.openDate)}</b></div><div><span>تاريخ الاستحقاق</span><b class="${isOverdue(t) ? "red" : ""}">${fmtH(t.dueDate)}</b></div>
+      <div class="card"><h3>${task ? "بيانات المهمة" : "بيانات الموضوع"}</h3><div class="facts ${narrow ? "narrow" : ""}">
+        ${task ? `<div><span>الموضوع المرتبط</span><b>${getTopic(t.topicId) ? esc(getTopic(t.topicId).ref) : "مستقلة"}</b></div><div><span>المكلَّف</span><b>${esc(t.owner) || "—"}</b></div>`
+          : `<div><span>الجهة ذات العلاقة</span><b>${esc(t.party) || "—"}</b></div><div><span>المسؤول</span><b>${esc(t.owner) || "—"}</b></div>`}
+        <div><span>${task ? "تاريخ البدء" : "تاريخ الفتح"}</span><b>${fmtH(t.openDate)}</b></div><div><span>تاريخ الاستحقاق</span><b class="${isOverdue(t) ? "red" : ""}">${fmtH(t.dueDate)}</b></div>
         <div><span>عدد الإجراءات</span><b>${realEvents(t).length}</b></div><div><span>متوسط الفاصل</span><b>${gaps.length ? dur(Math.round(gaps.reduce((a, b) => a + b, 0) / gaps.length)) : "—"}</b></div>
         ${narrow ? "" : `<div><span>أطول فاصل</span><b>${gaps.length ? dur(Math.max(...gaps)) : "—"}</b></div>`}
-        <div><span>${t.status === "closed" ? "تاريخ الإقفال" : "آخر إجراء"}</span><b>${t.status === "closed" ? fmtH(t.closeDate) : "قبل " + dur(sinceLast(t))}</b></div>
+        <div><span>${t.status === "closed" ? (task ? "تاريخ الإنجاز" : "تاريخ الإقفال") : "آخر إجراء"}</span><b>${t.status === "closed" ? fmtH(t.closeDate) : "قبل " + dur(sinceLast(t))}</b></div>
       </div></div>${ex.join("")}</div>`));
+    // topic: its tasks
+    const tk = task ? null : linkedTasksTable(t, "m-tbl", `مهام الموضوع – ${t.ref}`);
+    if (tk) {
+      const all = linkedTasks(t.id);
+      out.push(h(`<div class="card m-tk"><h3>${icon("list", 18, SC.open)} مهام الموضوع<small>${all.filter(x => x.status === "closed").length} منجزة من ${all.length}</small></h3></div>`));
+      out[out.length - 1].appendChild(tk);
+      out[out.length - 1].setAttribute("data-split", "");
+      tk.removeAttribute("data-split");
+      // the card is the splittable block: its table's rows move between pages
+      out[out.length - 1].dataset.cont = tk.dataset.cont;
+    }
     return out;
   }
 
@@ -3292,12 +3864,26 @@ $("#btnReportSettings").onclick = openSettingsDialog;
   }
 
   /* ---------- audit log: who changed what, when (shown in the app only) ---------- */
-  const LOG_TOPIC = ["title", "description", "category", "party", "owner", "priority", "status", "openDate", "dueDate", "closeDate", "closeNote", "nextSteps", "risks", "decision"];
+  const LOG_TOPIC = ["title", "description", "category", "party", "owner", "priority", "status", "openDate", "dueDate", "closeDate", "closeNote", "nextSteps", "risks", "decision", "topicId", "progress"];
   const LOG_EVENT = ["date", "type", "tool", "docRef", "text", "by", "to"];
   const uidL = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
   const cut = v => { v = v == null ? "" : String(v); return v.length > 400 ? v.slice(0, 400) + "…" : v; };
   const evSummary = e => ({ d: e.date, ty: e.type, x: cut(e.text) });
   function addLog(t, entry) { (t.log = t.log || []).push({ id: uidL(), ...entry }); }
+  // task sub-steps: one entry per added / removed / ticked / renamed step
+  function logSteps(t, before, after, ts, u) {
+    const old = new Map((before || []).map(x => [x.id, x]));
+    (after || []).forEach(x => {
+      const o = old.get(x.id);
+      old.delete(x.id);
+      if (!o) addLog(t, { at: ts, by: u, a: "chk_add", x: cut(x.text) });
+      else {
+        if (o.text !== x.text) addLog(t, { at: ts, by: u, a: "chk_edit", from: cut(o.text), to: cut(x.text) });
+        if (!!o.done !== !!x.done) addLog(t, { at: ts, by: u, a: x.done ? "chk_done" : "chk_undo", x: cut(x.text) });
+      }
+    });
+    old.forEach(o => addLog(t, { at: ts, by: u, a: "chk_del", x: cut(o.text) }));
+  }
 
   function beforeSave(d) {
     const s = state.snap || snapshot({ topics: [], settings: {} });
@@ -3315,6 +3901,7 @@ $("#btnReportSettings").onclick = openSettingsDialog;
       topicFields(t).forEach(k => {
         if (!old || old[k] !== JSON.stringify(t[k])) {
           t.fAt[k] = ts; changed = true;
+          if (old && k === "checklist") logSteps(t, old[k] === undefined ? [] : JSON.parse(old[k]), t.checklist || [], ts, u);
           if (old && LOG_TOPIC.includes(k)) {
             const from = old[k] === undefined ? "" : JSON.parse(old[k]);
             if ((from ?? "") !== (t[k] ?? "")) addLog(t, { at: ts, by: u, a: "edit", f: k, from: cut(from), to: cut(t[k]) });
@@ -3389,22 +3976,29 @@ $("#btnReportSettings").onclick = openSettingsDialog;
       t.evSeq = Math.max(t.evSeq || 0, ...t.events.map(e => e.seq || 0));
     });
 
-    // two devices may have created topics with the same reference number at the same time:
-    // keep the oldest, renumber the others (deterministic, so every device gets the same result)
-    let seq = Math.max(a.seq || 0, b.seq || 0, ...topics.map(t => refNum(t.ref)));
-    const byRef = new Map();
-    [...topics].sort((x, y) => (x.cAt || 0) - (y.cAt || 0) || String(x.id).localeCompare(String(y.id))).forEach(t => {
-      if (byRef.has(t.ref)) {
-        seq += 1;
-        t.ref = "M-" + String(seq).padStart(3, "0");
-        t.fAt = { ...(t.fAt || {}), ref: (t.cAt || 0) + 1 };
-      }
-      byRef.set(t.ref, t);
-    });
+    // two devices may have created items with the same reference number at the same time:
+    // keep the oldest, renumber the others (deterministic, so every device gets the same result).
+    // topics (M-) and tasks (T-) are numbered separately
+    const isT = t => t.kind === "task";
+    const renumber = (list, start, prefix) => {
+      let n = Math.max(start, ...list.map(t => refNum(t.ref)));
+      const byRef = new Map();
+      [...list].sort((x, y) => (x.cAt || 0) - (y.cAt || 0) || String(x.id).localeCompare(String(y.id))).forEach(t => {
+        if (byRef.has(t.ref)) {
+          n += 1;
+          t.ref = prefix + String(n).padStart(3, "0");
+          t.fAt = { ...(t.fAt || {}), ref: (t.cAt || 0) + 1 };
+        }
+        byRef.set(t.ref, t);
+      });
+      return n;
+    };
+    const seq = renumber(topics.filter(t => !isT(t)), Math.max(a.seq || 0, b.seq || 0), "M-");
+    const tseq = renumber(topics.filter(isT), Math.max(a.tseq || 0, b.tseq || 0), "T-");
 
     const sa = a.settings || {}, sb = b.settings || {};
     const settings = (sb.uAt || 0) > (sa.uAt || 0) ? sb : sa;
-    return { seq, topics, settings, tomb, dellog: unionById(a.dellog, b.dellog) };
+    return { seq, tseq, topics, settings, tomb, dellog: unionById(a.dellog, b.dellog) };
   }
 
   /* ---------- folder I/O ---------- */
@@ -3438,7 +4032,7 @@ $("#btnReportSettings").onclick = openSettingsDialog;
     if (!state.dir) return;
     const files = await readAll();
     const before = JSON.stringify(db.topics) + JSON.stringify(db.settings);
-    let m = { seq: db.seq, topics: db.topics, settings: db.settings, tomb: db.tomb || { t: {}, e: {} }, dellog: db.dellog || [] };
+    let m = { seq: db.seq, tseq: db.tseq || 0, topics: db.topics, settings: db.settings, tomb: db.tomb || { t: {}, e: {} }, dellog: db.dellog || [] };
     files.forEach(({ d }) => { m = merge(m, d); });
     migrateTopics(m.topics);
     db = m;

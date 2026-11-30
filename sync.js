@@ -53,12 +53,26 @@
   }
 
   /* ---------- audit log: who changed what, when (shown in the app only) ---------- */
-  const LOG_TOPIC = ["title", "description", "category", "party", "owner", "priority", "status", "openDate", "dueDate", "closeDate", "closeNote", "nextSteps", "risks", "decision"];
+  const LOG_TOPIC = ["title", "description", "category", "party", "owner", "priority", "status", "openDate", "dueDate", "closeDate", "closeNote", "nextSteps", "risks", "decision", "topicId", "progress"];
   const LOG_EVENT = ["date", "type", "tool", "docRef", "text", "by", "to"];
   const uidL = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
   const cut = v => { v = v == null ? "" : String(v); return v.length > 400 ? v.slice(0, 400) + "…" : v; };
   const evSummary = e => ({ d: e.date, ty: e.type, x: cut(e.text) });
   function addLog(t, entry) { (t.log = t.log || []).push({ id: uidL(), ...entry }); }
+  // task sub-steps: one entry per added / removed / ticked / renamed step
+  function logSteps(t, before, after, ts, u) {
+    const old = new Map((before || []).map(x => [x.id, x]));
+    (after || []).forEach(x => {
+      const o = old.get(x.id);
+      old.delete(x.id);
+      if (!o) addLog(t, { at: ts, by: u, a: "chk_add", x: cut(x.text) });
+      else {
+        if (o.text !== x.text) addLog(t, { at: ts, by: u, a: "chk_edit", from: cut(o.text), to: cut(x.text) });
+        if (!!o.done !== !!x.done) addLog(t, { at: ts, by: u, a: x.done ? "chk_done" : "chk_undo", x: cut(x.text) });
+      }
+    });
+    old.forEach(o => addLog(t, { at: ts, by: u, a: "chk_del", x: cut(o.text) }));
+  }
 
   function beforeSave(d) {
     const s = state.snap || snapshot({ topics: [], settings: {} });
@@ -76,6 +90,7 @@
       topicFields(t).forEach(k => {
         if (!old || old[k] !== JSON.stringify(t[k])) {
           t.fAt[k] = ts; changed = true;
+          if (old && k === "checklist") logSteps(t, old[k] === undefined ? [] : JSON.parse(old[k]), t.checklist || [], ts, u);
           if (old && LOG_TOPIC.includes(k)) {
             const from = old[k] === undefined ? "" : JSON.parse(old[k]);
             if ((from ?? "") !== (t[k] ?? "")) addLog(t, { at: ts, by: u, a: "edit", f: k, from: cut(from), to: cut(t[k]) });
@@ -150,22 +165,29 @@
       t.evSeq = Math.max(t.evSeq || 0, ...t.events.map(e => e.seq || 0));
     });
 
-    // two devices may have created topics with the same reference number at the same time:
-    // keep the oldest, renumber the others (deterministic, so every device gets the same result)
-    let seq = Math.max(a.seq || 0, b.seq || 0, ...topics.map(t => refNum(t.ref)));
-    const byRef = new Map();
-    [...topics].sort((x, y) => (x.cAt || 0) - (y.cAt || 0) || String(x.id).localeCompare(String(y.id))).forEach(t => {
-      if (byRef.has(t.ref)) {
-        seq += 1;
-        t.ref = "M-" + String(seq).padStart(3, "0");
-        t.fAt = { ...(t.fAt || {}), ref: (t.cAt || 0) + 1 };
-      }
-      byRef.set(t.ref, t);
-    });
+    // two devices may have created items with the same reference number at the same time:
+    // keep the oldest, renumber the others (deterministic, so every device gets the same result).
+    // topics (M-) and tasks (T-) are numbered separately
+    const isT = t => t.kind === "task";
+    const renumber = (list, start, prefix) => {
+      let n = Math.max(start, ...list.map(t => refNum(t.ref)));
+      const byRef = new Map();
+      [...list].sort((x, y) => (x.cAt || 0) - (y.cAt || 0) || String(x.id).localeCompare(String(y.id))).forEach(t => {
+        if (byRef.has(t.ref)) {
+          n += 1;
+          t.ref = prefix + String(n).padStart(3, "0");
+          t.fAt = { ...(t.fAt || {}), ref: (t.cAt || 0) + 1 };
+        }
+        byRef.set(t.ref, t);
+      });
+      return n;
+    };
+    const seq = renumber(topics.filter(t => !isT(t)), Math.max(a.seq || 0, b.seq || 0), "M-");
+    const tseq = renumber(topics.filter(isT), Math.max(a.tseq || 0, b.tseq || 0), "T-");
 
     const sa = a.settings || {}, sb = b.settings || {};
     const settings = (sb.uAt || 0) > (sa.uAt || 0) ? sb : sa;
-    return { seq, topics, settings, tomb, dellog: unionById(a.dellog, b.dellog) };
+    return { seq, tseq, topics, settings, tomb, dellog: unionById(a.dellog, b.dellog) };
   }
 
   /* ---------- folder I/O ---------- */
@@ -199,7 +221,7 @@
     if (!state.dir) return;
     const files = await readAll();
     const before = JSON.stringify(db.topics) + JSON.stringify(db.settings);
-    let m = { seq: db.seq, topics: db.topics, settings: db.settings, tomb: db.tomb || { t: {}, e: {} }, dellog: db.dellog || [] };
+    let m = { seq: db.seq, tseq: db.tseq || 0, topics: db.topics, settings: db.settings, tomb: db.tomb || { t: {}, e: {} }, dellog: db.dellog || [] };
     files.forEach(({ d }) => { m = merge(m, d); });
     migrateTopics(m.topics);
     db = m;

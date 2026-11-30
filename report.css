@@ -346,6 +346,37 @@
 .t-modern .card.ok { border-top: 3px solid #1baf7a; }
 .t-modern .card.dark { background: var(--dk); color: #fff; }
 
+/* ---------- tasks: progress bars, sub-steps and a topic's tasks (all templates) ---------- */
+.x-pb { display: inline-block; vertical-align: middle; width: 64px; height: 6px; background: #e8ebef; border-radius: 3px; overflow: hidden; margin-inline-end: 6px; }
+.x-pb i { display: block; height: 100%; background: var(--g, var(--navy, var(--lp, #066d39))); }
+.x-pv { font-weight: 700; font-variant-numeric: tabular-nums; font-size: 10px; }
+.x-tbl td.x-done { color: #0e7a43; font-weight: 600; }
+.x-tbl td.x-left { color: #8a8f98; }
+.x-tbl .pcell { white-space: nowrap; }
+.t-formal .x-pb i { background: var(--g); }
+/* consult */
+.c-sec { margin-top: 12px; }
+.c-tbl { width: 100%; border-collapse: collapse; margin-bottom: 6px; }
+.c-tbl th { text-align: right; font-weight: 600; font-size: 10px; color: var(--mut); border-bottom: 1px solid var(--navy); padding: 4px 6px; }
+.c-tbl td { font-size: 10.5px; padding: 5px 6px; border-bottom: 1px solid var(--hair); vertical-align: middle; }
+.c-tbl .num { font-variant-numeric: tabular-nums; text-align: center; white-space: nowrap; }
+.t-consult .x-pb i { background: var(--navy); }
+/* modern */
+.t-modern .m-tk { margin-top: 12px; }
+.m-tbl { width: 100%; border-collapse: collapse; }
+.m-tbl th { text-align: right; font-weight: 600; font-size: 10px; color: var(--ink2); background: var(--bg); padding: 5px 8px; }
+.m-tbl th:first-child { border-radius: 0 8px 8px 0; } .m-tbl th:last-child { border-radius: 8px 0 0 8px; }
+.m-tbl td { font-size: 10.5px; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.m-tbl .num { font-variant-numeric: tabular-nums; text-align: center; white-space: nowrap; }
+.t-modern .x-pb { border-radius: 99px; } .t-modern .x-pb i { background: #1baf7a; border-radius: 99px; }
+.t-modern ul.m-steps { list-style: none; }
+.t-modern ul.m-steps li { font-size: 10.5px; padding: 3px 0; padding-inline-start: 18px; position: relative; }
+.t-modern ul.m-steps li::before { content: ""; position: absolute; right: 0; top: 6px; width: 10px; height: 10px; border-radius: 3px; border: 1.5px solid var(--mut); background: #fff; }
+.t-modern ul.m-steps li.done { color: var(--ink2); }
+.t-modern ul.m-steps li.done::before { background: #1baf7a; border-color: #1baf7a; }
+.t-modern ul.m-steps li.more { color: var(--mut); }
+.t-modern ul.m-steps li.more::before { display: none; }
+
 /* ---------- printing the preview pages (vector PDF) ---------- */
 @page { size: A4 landscape; margin: 0; }
 @media print {

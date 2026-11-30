@@ -44,13 +44,21 @@ function dur(n) {
   if (n <= 10) return `${n} أيام`;
   return `${n} يوماً`;
 }
-// "N مواضيع" with the right noun form
+// "N مواضيع" / "N مهام" with the right noun form
 function topicsN(n) {
   if (n === 1) return "موضوع واحد";
   if (n === 2) return "موضوعان";
   if (n <= 10) return `${n} مواضيع`;
   return `${n} موضوعاً`;
 }
+function tasksN(n) {
+  if (n === 1) return "مهمة واحدة";
+  if (n === 2) return "مهمتان";
+  if (n <= 10) return `${n} مهام`;
+  return `${n} مهمة`;
+}
+const itemsN = (n, kind) => kind === "task" ? tasksN(n) : topicsN(n);
+const kindOf = items => items.length && isTask(items[0]) ? "task" : "topic";
 
 /* ---------------- data helpers ---------------- */
 const lateDays = t => {
@@ -80,6 +88,7 @@ function stats(topics) {
 
 /* auto-written headline sentence for one topic; <em> marks the alarming part */
 function topicHeadline(t) {
+  if (isTask(t)) return taskHeadline(t);
   const le = lastEvent(t), title = esc(t.title);
   const last = le && le.type !== "create" ? esc(clip(le.text, 80)) : "";
   if (t.status === "closed") {
@@ -97,8 +106,29 @@ function topicHeadline(t) {
   return `«${title}» ${STATUS[t.status].ar}${due}؛ آخر إجراء: ${last}`;
 }
 
-/* headline for a set of topics */
+function taskHeadline(t) {
+  const le = lastEvent(t), title = esc(t.title), p = progressOf(t);
+  const last = le && le.type !== "create" ? `؛ آخر إجراء: ${esc(clip(le.text, 70))}` : "";
+  if (t.status === "closed") {
+    let s = `أُنجزت مهمة «${title}» بعد ${dur(ageDays(t))} من بدئها`;
+    if (t.dueDate) {
+      const d = daysBetween(t.dueDate, t.closeDate);
+      s += d <= 0 ? `، قبل الاستحقاق بـ ${dur(-d)}` : `، <em>متجاوزةً الاستحقاق بـ ${dur(d)}</em>`;
+    }
+    return s + (t.closeNote ? `؛ ${esc(clip(t.closeNote, 90))}` : "");
+  }
+  if (!realEvents(t).length && !p) return `«${title}» <em>لم يُسجَّل عليها أي إنجاز</em> منذ بدئها قبل ${dur(ageDays(t))}`;
+  if (isOverdue(t)) return `«${title}» <em>متأخرة ${dur(lateDays(t))} عن الاستحقاق</em> ونسبة إنجازها ${p}%${last}`;
+  if (t.status === "hold") return `«${title}» <em>معلّقة</em> ونسبة إنجازها ${p}%${last}`;
+  const due = t.dueDate ? `، ومتبقٍ ${dur(daysBetween(todayISO(), t.dueDate))} على الاستحقاق` : "";
+  return `«${title}» ${stAr(t)} بنسبة إنجاز ${p}%${due}${last}`;
+}
+
+const avgProgress = items => items.length ? Math.round(items.reduce((a, t) => a + progressOf(t), 0) / items.length) : 0;
+
+/* headline for a set of topics or tasks */
 function summaryHeadline(topics) {
+  if (kindOf(topics) === "task") return tasksHeadline(topics);
   const s = stats(topics);
   if (!s.active) return `أُقفلت جميع المواضيع (${topicsN(s.total)})${s.avgClose !== null ? ` بمتوسط ${dur(s.avgClose)} للموضوع` : ""}`;
   let h = s.active === s.total ? `جميع المواضيع (${topicsN(s.total)}) لا تزال مفتوحة` : `${topicsN(s.active)} من أصل ${s.total} لا تزال مفتوحة`;
@@ -112,8 +142,24 @@ function summaryHeadline(topics) {
   return h + "؛ " + parts.join("، ");
 }
 
+function tasksHeadline(tasks) {
+  const s = stats(tasks);
+  if (!s.active) return `أُنجزت جميع المهام (${tasksN(s.total)})${s.avgClose !== null ? ` بمتوسط ${dur(s.avgClose)} للمهمة` : ""}`;
+  let h = s.active === s.total ? `جميع المهام (${tasksN(s.total)}) لم تُنجز بعد` : `${tasksN(s.active)} من أصل ${s.total} لم تُنجز بعد`;
+  h += ` بمتوسط إنجاز ${avgProgress(tasks.filter(t => t.status !== "closed"))}%`;
+  const parts = [];
+  if (s.overdue.length === 1) parts.push(`<em>مهمة واحدة تجاوزت استحقاقها</em> («${esc(clip(s.overdue[0].title, 40))}» بـ ${dur(lateDays(s.overdue[0]))})`);
+  else if (s.overdue.length) parts.push(`<em>${tasksN(s.overdue.length)} تجاوزت استحقاقها</em>`);
+  if (s.hold === 1) parts.push("ومهمة واحدة معلّقة");
+  else if (s.hold) parts.push(`و${tasksN(s.hold)} معلّقة`);
+  if (!parts.length && s.dueSoon.length) parts.push(`و${tasksN(s.dueSoon.length)} تستحق خلال أسبوع`);
+  if (!parts.length) parts.push("ولا يوجد أي تأخير عن الاستحقاق");
+  return h + "؛ " + parts.join("، ");
+}
+
 /* ranked key points for the period */
 function keyPoints(topics, max = 5) {
+  if (kindOf(topics) === "task") return taskPoints(topics, max);
   const s = stats(topics), out = [];
   const lastTxt = t => { const le = lastEvent(t); return le && le.type !== "create" ? clip(le.text, 70) : "لا إجراءات مسجلة"; };
   s.overdue.sort((a, b) => lateDays(b) - lateDays(a)).forEach(t =>
@@ -131,6 +177,44 @@ function keyPoints(topics, max = 5) {
   }
   return out.slice(0, max);
 }
+
+function taskPoints(tasks, max) {
+  const s = stats(tasks), out = [];
+  s.overdue.sort((a, b) => lateDays(b) - lateDays(a)).forEach(t =>
+    out.push({ tone: "bad", title: t.title, text: `متأخرة ${dur(lateDays(t))} عن الاستحقاق${t.owner ? " (" + t.owner + ")" : ""}؛ الإنجاز ${progressOf(t)}%.` }));
+  tasks.filter(t => t.status === "hold").forEach(t =>
+    out.push({ tone: "warn", title: t.title, text: `معلّقة؛ الإنجاز ${progressOf(t)}%${t.dueDate && !isOverdue(t) ? `، والاستحقاق بعد ${dur(daysBetween(todayISO(), t.dueDate))}` : ""}.` }));
+  s.dueSoon.filter(t => t.status !== "hold").forEach(t =>
+    out.push({ tone: "warn", title: t.title, text: `تستحق خلال ${dur(daysBetween(todayISO(), t.dueDate))}؛ الإنجاز ${progressOf(t)}%.` }));
+  s.stale.filter(t => !isOverdue(t) && t.status !== "hold").forEach(t =>
+    out.push({ tone: "warn", title: t.title, text: `لا تحديث منذ ${dur(sinceLast(t))}؛ الإنجاز ${progressOf(t)}%.` }));
+  if (s.closed) {
+    const ok = s.closedOnTime, n = s.closed;
+    const tail = n === 1 ? (ok ? "في موعدها" : "بعد موعد استحقاقها") : ok === n ? (n === 2 ? "كلتاهما في الموعد" : "جميعها في موعدها") : `${ok} منها في موعدها`;
+    out.push({ tone: "good", title: "", text: `أُنجزت ${tasksN(n)} بمتوسط ${dur(s.avgClose)}، ${tail}.` });
+  }
+  return out.slice(0, max);
+}
+
+/* ---------------- task blocks shared by the templates ---------------- */
+const pbar = p => `<span class="x-pb"><i style="width:${p}%"></i></span><b class="x-pv">${p}%</b>`;
+// the tasks of a topic, as a table (cls = template table class)
+function linkedTasksTable(t, cls, cont) {
+  const tk = linkedTasks(t.id);
+  if (!tk.length) return null;
+  return h(`<table class="${cls} x-tbl" data-split data-cont="${esc(cont)}"><thead class="split-head"><tr><th style="width:24px">م</th><th style="width:50px">المرجع</th><th>المهمة</th>
+    <th style="width:110px">المكلَّف</th><th style="width:78px">الاستحقاق</th><th style="width:76px">الحالة</th><th style="width:118px">الإنجاز</th></tr></thead>
+    <tbody class="split-body">${tk.map((x, i) => `<tr><td class="num">${i + 1}</td><td class="num">${esc(x.ref)}</td><td>${esc(x.title)}</td><td>${esc(x.owner) || "—"}</td>
+      <td class="num ${isOverdue(x) ? "red" : ""}">${fmtH(x.dueDate)}</td><td>${stAr(x)}${isOverdue(x) ? ` <span class="red">(متأخرة)</span>` : ""}</td><td class="pcell">${pbar(progressOf(x))}</td></tr>`).join("")}</tbody></table>`);
+}
+// the sub-steps of a task
+function checklistTable(t, cls, cont) {
+  const c = t.checklist || [];
+  if (!c.length) return null;
+  return h(`<table class="${cls} x-tbl" data-split data-cont="${esc(cont)}"><thead class="split-head"><tr><th style="width:24px">م</th><th>الخطوة</th><th style="width:90px">الحالة</th><th style="width:90px">تاريخ الإنجاز</th></tr></thead>
+    <tbody class="split-body">${c.map((x, i) => `<tr><td class="num">${i + 1}</td><td>${esc(x.text)}</td><td class="${x.done ? "x-done" : "x-left"}">${x.done ? "✓ منجزة" : "لم تُنجز"}</td><td class="num">${x.done ? fmtH(x.doneAt) : "—"}</td></tr>`).join("")}</tbody></table>`);
+}
+const taskTopicName = t => { const tp = getTopic(t.topicId); return tp ? `${esc(tp.ref)} – ${esc(tp.title)}` : "مهمة مستقلة"; };
 
 const decisionsOf = topics => topics.filter(t => t.status !== "closed" && (t.decision || "").trim()).map(t => ({ t, text: t.decision.trim() }));
 
@@ -306,7 +390,7 @@ class Pager {
    Settings
    ===================================================================== */
 const DEFAULT_SETTINGS = {
-  org: "هيئة الرقابة النووية والإشعاعية", dept: "", headTitle: "تقرير متابعة", calendar: "both", reportTitle: "تقرير متابعة المواضيع", preparedBy: "", period: "",
+  org: "هيئة الرقابة النووية والإشعاعية", dept: "", headTitle: "تقرير متابعة", calendar: "both", reportTitle: "تقرير متابعة المواضيع", taskReportTitle: "تقرير متابعة المهام", preparedBy: "", period: "",
   classification: "داخلي", footer: "", logo: "", docNo: "",
   sigPrep: "", sigReview: "", sigApprove: "",
   customColors: false, primary: "#066d39", accent: "#cda053",
@@ -338,10 +422,15 @@ function loadOpts() {
 function openReportDialog(topics) {
   RP.single = !!topics;
   RP.topics = topics || filteredTopics();
-  if (!RP.topics.length) { alert("لا توجد مواضيع ضمن التصفية الحالية."); return; }
+  RP.kind = RP.topics.length ? kindOf(RP.topics) : tabKind();
+  const W = WORDS[RP.kind];
+  if (!RP.topics.length) { alert(`لا توجد ${W.many} ضمن التصفية الحالية.`); return; }
   const o = loadOpts(), f = $("#reportForm");
-  $("#reportFormTitle").textContent = RP.single ? `تقرير PDF للموضوع ${RP.topics[0].ref}` : "إعداد تقرير PDF";
-  $("#reportScope").textContent = RP.single ? RP.topics[0].title : `النطاق: ${scopeLabel()} (${topicsN(RP.topics.length)})`;
+  $("#reportFormTitle").textContent = RP.single ? `تقرير PDF ${RP.kind === "task" ? "للمهمة" : "للموضوع"} ${RP.topics[0].ref}` : `إعداد تقرير PDF – ${W.many}`;
+  $("#reportScope").textContent = RP.single ? RP.topics[0].title : `النطاق: ${scopeLabel()} (${itemsN(RP.topics.length, RP.kind)})`;
+  $("#optSummaryTx").innerHTML = `الملخص التنفيذي<small>المؤشرات والمخطط الزمني لكل ${W.many} وأبرز المستجدات</small>`;
+  $("#optDetailsTx").innerHTML = RP.kind === "task" ? `بيان تفصيلي لكل مهمة<small>صفحة لكل مهمة: بياناتها ونسبة إنجازها وخطواتها الفرعية وسجل إجراءاتها</small>`
+    : `بيان تفصيلي لكل موضوع<small>صفحة لكل موضوع: بياناته ومساره الزمني وسجل إجراءاته ومهامه</small>`;
   $("#tplList").innerHTML = Object.values(TPL).map(t => `<label class="tpl-card">
       <input type="radio" name="tpl" value="${t.key}" ${t.key === o.tpl ? "checked" : ""}>
       <span class="tpl-sw">${t.swatch}</span><span class="tpl-tx"><b>${t.name}</b><small>${t.desc}</small></span></label>`).join("");
@@ -377,12 +466,13 @@ async function showPreview() {
 }
 
 function buildReport() {
-  const S = rs(), tpl = TPL[RP.opts.tpl], topics = RP.topics, single = RP.single;
+  const S = rs(), tpl = TPL[RP.opts.tpl], topics = RP.topics, single = RP.single, kind = kindOf(topics);
+  const reportTitle = kind === "task" ? S.taskReportTitle || DEFAULT_SETTINGS.taskReportTitle : S.reportTitle;
   const ctx = {
-    S, single, opts: RP.opts, topics,
+    S, single, opts: RP.opts, topics, kind, W: WORDS[kind], reportTitle,
     logo: logoSrc(S),
     logoWide: !S.logo && window.BRAND ? BRAND.wide : "",
-    title: single ? `بيان متابعة موضوع ${topics[0].ref}` : S.reportTitle,
+    title: single ? `بيان متابعة ${kind === "task" ? "مهمة" : "موضوع"} ${topics[0].ref}` : reportTitle,
     period: S.period || `حتى ${fmtLong(todayISO())}`,
   };
   RP.ctx = ctx;
@@ -430,7 +520,8 @@ function closePreview() {
 
 function reportFileName() {
   // Latin file names: some browsers drop non-Latin download names (file saved as "download" without extension)
-  return RP.single ? `Topic-${RP.topics[0].ref}-Report-${todayISO()}` : `Topics-Report-${todayISO()}`;
+  const k = RP.kind === "task" ? "Task" : "Topic";
+  return RP.single ? `${k}-${RP.topics[0].ref}-Report-${todayISO()}` : `${k}s-Report-${todayISO()}`;
 }
 
 /* vector PDF through the browser's print dialog ("Save as PDF") */
@@ -454,7 +545,7 @@ async function downloadImagePdf() {
       if (i) pdf.addPage("a4", "landscape");
       pdf.addImage(url, "JPEG", 0, 0, 297, 210, undefined, "FAST");
     }
-    pdf.setProperties({ title: RP.ctx.title, subject: RP.ctx.title, author: S.preparedBy || S.org || "", creator: "نظام متابعة المواضيع" });
+    pdf.setProperties({ title: RP.ctx.title, subject: RP.ctx.title, author: S.preparedBy || S.org || "", creator: "نظام متابعة المواضيع والمهام" });
     download(pdf.output("blob"), reportFileName() + ".pdf");
     setBusy(false, "تم تنزيل ملف PDF ✓");
   } catch (e) {
@@ -473,7 +564,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && $("#rpOver
 /* =====================================================================
    Branding settings dialog
    ===================================================================== */
-const SETTING_KEYS = ["org", "dept", "headTitle", "calendar", "reportTitle", "period", "preparedBy", "classification", "footer", "docNo", "sigPrep", "sigReview", "sigApprove", "primary", "accent"];
+const SETTING_KEYS = ["org", "dept", "headTitle", "calendar", "reportTitle", "taskReportTitle", "period", "preparedBy", "classification", "footer", "docNo", "sigPrep", "sigReview", "sigApprove", "primary", "accent"];
 let pendingLogo = "";
 
 function openSettingsDialog() {
@@ -557,6 +648,7 @@ $("#settingsForm").addEventListener("submit", ev => {
   const f = ev.target;
   db.settings = Object.fromEntries(SETTING_KEYS.map(k => [k, f[k].value.trim()]));
   if (!db.settings.reportTitle) db.settings.reportTitle = DEFAULT_SETTINGS.reportTitle;
+  if (!db.settings.taskReportTitle) db.settings.taskReportTitle = DEFAULT_SETTINGS.taskReportTitle;
   db.settings.customColors = f.customColors.checked;
   db.settings.logo = pendingLogo;
   save();
